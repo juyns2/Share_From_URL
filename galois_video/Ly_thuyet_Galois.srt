@@ -1,0 +1,1528 @@
+1
+00:00:01,149 --> 00:00:02,034
+Xin chào các bạn.
+
+2
+00:00:02,034 --> 00:00:05,158
+Trong video này, chúng ta sẽ cùng nhau học lý thuyết Galois,
+
+3
+00:00:05,158 --> 00:00:07,553
+một trong những lý thuyết đẹp nhất của đại số.
+
+4
+00:00:07,553 --> 00:00:08,490
+Video gồm ba phần:
+
+5
+00:00:08,490 --> 00:00:13,175
+giải thích các khái niệm, làm các ví dụ cụ thể, và cuối cùng là giải chi tiết năm bài tập.
+
+6
+00:00:13,175 --> 00:00:17,287
+Bạn có thể tạm dừng video bất cứ lúc nào để tự suy nghĩ trước khi xem lời giải.
+
+7
+00:00:20,750 --> 00:00:23,463
+Chúng ta đều biết phương trình bậc hai có công thức nghiệm,
+
+8
+00:00:23,463 --> 00:00:25,440
+chỉ dùng cộng trừ nhân chia và căn bậc hai.
+
+9
+00:00:26,783 --> 00:00:29,189
+Với bậc ba và bậc bốn, vào thế kỷ mười sáu,
+
+10
+00:00:29,189 --> 00:00:33,890
+các nhà toán học Ý như Cardano và Ferrari cũng đã tìm được công thức nghiệm bằng căn
+
+11
+00:00:33,890 --> 00:00:35,177
+thức, tuy rất phức tạp.
+
+12
+00:00:36,516 --> 00:00:39,689
+Nhưng với bậc năm, suốt gần ba trăm năm không ai tìm ra công thức.
+
+13
+00:00:39,689 --> 00:00:40,266
+Tại sao vậy?
+
+14
+00:00:41,616 --> 00:00:43,147
+Năm một nghìn tám trăm ba mươi,
+
+15
+00:00:43,147 --> 00:00:46,109
+chàng trai trẻ Évariste Galois đưa ra một ý tưởng thiên tài:
+
+16
+00:00:46,109 --> 00:00:47,541
+gắn với mỗi đa thức một nhóm,
+
+17
+00:00:47,541 --> 00:00:51,393
+gồm các cách hoán vị các nghiệm mà vẫn bảo toàn mọi quan hệ đại số giữa chúng.
+
+18
+00:00:51,393 --> 00:00:55,688
+Ông chứng minh rằng phương trình giải được bằng căn khi và chỉ khi nhóm này có một tính
+
+19
+00:00:55,688 --> 00:00:57,515
+chất đặc biệt, gọi là tính giải được.
+
+20
+00:00:57,515 --> 00:01:01,860
+Ý tưởng chuyển một bài toán về phương trình thành một bài toán về đối xứng chính là trái
+
+21
+00:01:01,860 --> 00:01:03,095
+tim của lý thuyết Galois.
+
+22
+00:01:05,050 --> 00:01:06,524
+Đây là lộ trình của chúng ta.
+
+23
+00:01:06,524 --> 00:01:08,303
+Đầu tiên là các khái niệm nền tảng:
+
+24
+00:01:08,303 --> 00:01:11,049
+mở rộng trường, bậc, đa thức tối tiểu, trường phân rã.
+
+25
+00:01:11,049 --> 00:01:14,150
+Sau đó ta định nghĩa nhóm Galois và phát biểu định lý cơ bản.
+
+26
+00:01:14,150 --> 00:01:17,658
+Tiếp theo là bốn ví dụ quan trọng, ứng dụng vào phương trình bậc năm,
+
+27
+00:01:17,658 --> 00:01:19,132
+và cuối cùng là phần bài tập.
+
+28
+00:01:21,083 --> 00:01:22,154
+Trước hết, nhắc lại:
+
+29
+00:01:22,154 --> 00:01:25,421
+một trường là một tập hợp trong đó ta có thể cộng, trừ, nhân,
+
+30
+00:01:25,421 --> 00:01:28,581
+và chia cho phần tử khác không, với các quy tắc quen thuộc.
+
+31
+00:01:28,581 --> 00:01:28,903
+Ví dụ:
+
+32
+00:01:28,903 --> 00:01:33,027
+trường số hữu tỉ quy, trường số thực, trường số phức, và trường hữu hạn ép p,
+
+33
+00:01:33,027 --> 00:01:35,491
+gồm các số dư khi chia cho một số nguyên tố p.
+
+34
+00:01:36,850 --> 00:01:40,660
+Nếu K là một trường con của L, ta nói L trên K là một mở rộng trường.
+
+35
+00:01:40,660 --> 00:01:45,574
+Khi đó L là một không gian véc tơ trên K, và số chiều của nó được gọi là bậc của mở rộng,
+
+36
+00:01:45,574 --> 00:01:48,169
+ký hiệu là L hai chấm K, đặt trong ngoặc vuông.
+
+37
+00:01:49,516 --> 00:01:49,843
+Ví dụ:
+
+38
+00:01:49,843 --> 00:01:53,650
+quy căn hai là tập các số có dạng a cộng b căn hai, với a và b hữu tỉ.
+
+39
+00:01:53,650 --> 00:01:57,186
+Nó có cơ sở gồm một và căn hai, nên bậc của nó trên quy bằng hai.
+
+40
+00:01:57,186 --> 00:02:01,265
+Chú ý tập này đóng với phép chia, nhờ phép nhân liên hợp như trên màn hình.
+
+41
+00:02:02,616 --> 00:02:06,530
+Tương tự, trường số phức có bậc hai trên trường số thực, với cơ sở một và i.
+
+42
+00:02:06,530 --> 00:02:09,362
+Còn trường số thực có bậc vô hạn trên trường số hữu tỉ.
+
+43
+00:02:11,316 --> 00:02:14,312
+Công cụ tính toán quan trọng nhất là định lý tháp:
+
+44
+00:02:14,312 --> 00:02:16,468
+nếu K nằm trong M, và M nằm trong L,
+
+45
+00:02:16,468 --> 00:02:20,302
+thì bậc của L trên K bằng tích của bậc L trên M và bậc M trên K.
+
+46
+00:02:21,650 --> 00:02:24,204
+Ví dụ, ta tính bậc của quy căn hai căn ba trên quy.
+
+47
+00:02:24,204 --> 00:02:27,009
+Trước hết, ta chứng minh căn ba không thuộc quy căn hai.
+
+48
+00:02:27,009 --> 00:02:28,812
+Giả sử căn ba bằng a cộng b căn hai.
+
+49
+00:02:28,812 --> 00:02:32,719
+Bình phương lên, ta được ba bằng a bình cộng hai b bình, cộng hai a b căn hai.
+
+50
+00:02:32,719 --> 00:02:35,023
+Vì căn hai vô tỉ nên a nhân b phải bằng không.
+
+51
+00:02:35,023 --> 00:02:37,127
+Nếu b bằng không thì căn ba hữu tỉ, vô lý.
+
+52
+00:02:37,127 --> 00:02:40,133
+Nếu a bằng không thì căn của ba phần hai hữu tỉ, cũng vô lý.
+
+53
+00:02:41,483 --> 00:02:45,622
+Vậy căn ba không thuộc quy căn hai, nên khi thêm căn ba vào, bậc tăng lên đúng hai.
+
+54
+00:02:45,622 --> 00:02:49,761
+Theo định lý tháp, bậc của quy căn hai căn ba trên quy bằng hai nhân hai, bằng bốn.
+
+55
+00:02:51,716 --> 00:02:56,414
+Một số alpha được gọi là đại số trên K nếu nó là nghiệm của một đa thức khác không với hệ
+
+56
+00:02:56,414 --> 00:02:56,995
+số trong K.
+
+57
+00:02:56,995 --> 00:03:01,482
+Đa thức tối tiểu của alpha là đa thức có hệ số cao nhất bằng một, bất khả quy trên K,
+
+58
+00:03:01,482 --> 00:03:02,802
+và nhận alpha làm nghiệm.
+
+59
+00:03:02,802 --> 00:03:06,391
+Nó là duy nhất, và là đa thức có bậc nhỏ nhất nhận alpha làm nghiệm.
+
+60
+00:03:07,750 --> 00:03:08,781
+Định lý quan trọng:
+
+61
+00:03:08,781 --> 00:03:12,093
+bậc của mở rộng K alpha trên K bằng bậc của đa thức tối tiểu.
+
+62
+00:03:12,093 --> 00:03:16,056
+Hơn nữa, các lũy thừa một, alpha, alpha bình, cho đến alpha mũ n trừ một,
+
+63
+00:03:16,056 --> 00:03:17,142
+tạo thành một cơ sở.
+
+64
+00:03:18,483 --> 00:03:21,673
+Để kiểm tra bất khả quy, ta hay dùng tiêu chuẩn Eisenstein:
+
+65
+00:03:21,673 --> 00:03:25,133
+nếu có một số nguyên tố p chia hết mọi hệ số trừ hệ số cao nhất,
+
+66
+00:03:25,133 --> 00:03:29,350
+và p bình phương không chia hết hệ số tự do, thì đa thức bất khả quy trên quy.
+
+67
+00:03:30,716 --> 00:03:31,042
+Ví dụ:
+
+68
+00:03:31,042 --> 00:03:34,241
+x mũ ba trừ hai bất khả quy theo Eisenstein với p bằng hai.
+
+69
+00:03:34,241 --> 00:03:36,735
+Nó là đa thức tối tiểu của căn bậc ba của hai,
+
+70
+00:03:36,735 --> 00:03:39,447
+nên quy của căn bậc ba của hai có bậc ba trên quy.
+
+71
+00:03:41,383 --> 00:03:43,250
+Cho một đa thức ép với hệ số trong K.
+
+72
+00:03:43,250 --> 00:03:47,339
+Trường phân rã của ép là trường nhỏ nhất chứa K và chứa tất cả các nghiệm của ép.
+
+73
+00:03:48,683 --> 00:03:48,990
+Ví dụ:
+
+74
+00:03:48,990 --> 00:03:53,439
+trường phân rã của x bình trừ hai là quy căn hai, vì nó chứa cả căn hai và trừ căn hai.
+
+75
+00:03:53,439 --> 00:03:57,428
+Nhưng quy căn bậc ba của hai không phải là trường phân rã của x mũ ba trừ hai,
+
+76
+00:03:57,428 --> 00:04:01,059
+vì nó nằm trong tập số thực, nên thiếu hai nghiệm phức của đa thức này.
+
+77
+00:04:02,416 --> 00:04:06,849
+Mở rộng L trên K được gọi là mở rộng Galois nếu L là trường phân rã của một đa thức tách
+
+78
+00:04:06,849 --> 00:04:08,915
+được, tức là đa thức không có nghiệm bội.
+
+79
+00:04:08,915 --> 00:04:10,476
+Một cách phát biểu tương đương:
+
+80
+00:04:10,476 --> 00:04:12,189
+mở rộng là chuẩn tắc và tách được.
+
+81
+00:04:12,189 --> 00:04:13,146
+Chuẩn tắc nghĩa là:
+
+82
+00:04:13,146 --> 00:04:17,277
+hễ một đa thức bất khả quy có một nghiệm trong L, thì nó có đủ mọi nghiệm trong L.
+
+83
+00:04:18,616 --> 00:04:18,929
+Lưu ý:
+
+84
+00:04:18,929 --> 00:04:21,279
+trên trường số hữu tỉ và trên trường hữu hạn,
+
+85
+00:04:21,279 --> 00:04:23,680
+mọi đa thức bất khả quy đều tự động tách được,
+
+86
+00:04:23,680 --> 00:04:27,022
+nên trong video này ta chỉ cần quan tâm đến điều kiện chuẩn tắc.
+
+87
+00:04:28,983 --> 00:04:30,711
+Bây giờ đến khái niệm trung tâm.
+
+88
+00:04:30,711 --> 00:04:34,382
+Nhóm Galois của L trên K là tập tất cả các tự đẳng cấu trường của L,
+
+89
+00:04:34,382 --> 00:04:39,025
+tức là các song ánh bảo toàn phép cộng và phép nhân, mà giữ cố định mọi phần tử của K.
+
+90
+00:04:39,025 --> 00:04:41,185
+Phép toán nhóm là phép hợp thành ánh xạ.
+
+91
+00:04:42,550 --> 00:04:43,577
+Quan sát then chốt:
+
+92
+00:04:43,577 --> 00:04:46,279
+nếu ép có hệ số trong K và alpha là nghiệm của ép,
+
+93
+00:04:46,279 --> 00:04:50,982
+thì ép của sigma alpha bằng sigma của ép alpha, vì sigma bảo toàn phép cộng, phép nhân,
+
+94
+00:04:50,982 --> 00:04:52,279
+và giữ nguyên các hệ số.
+
+95
+00:04:52,279 --> 00:04:55,469
+Mà ép alpha bằng không, nên ép sigma alpha cũng bằng không.
+
+96
+00:04:55,469 --> 00:04:59,144
+Nói cách khác, mỗi phần tử của nhóm Galois biến nghiệm thành nghiệm,
+
+97
+00:04:59,144 --> 00:05:00,928
+tức là hoán vị các nghiệm của ép.
+
+98
+00:05:02,283 --> 00:05:03,322
+Ba sự kiện cần nhớ.
+
+99
+00:05:03,322 --> 00:05:03,540
+Một:
+
+100
+00:05:03,540 --> 00:05:07,367
+sigma được xác định hoàn toàn bởi ảnh của các phần tử sinh của trường.
+
+101
+00:05:07,367 --> 00:05:07,586
+Hai:
+
+102
+00:05:07,586 --> 00:05:12,397
+nếu L trên K là mở rộng Galois thì số phần tử của nhóm Galois đúng bằng bậc của mở rộng;
+
+103
+00:05:12,397 --> 00:05:14,147
+nói chung thì nhỏ hơn hoặc bằng.
+
+104
+00:05:14,147 --> 00:05:14,311
+Ba:
+
+105
+00:05:14,311 --> 00:05:18,630
+nếu ép có bậc n, thì nhóm Galois của ép là một nhóm con của nhóm đối xứng ét n.
+
+106
+00:05:20,583 --> 00:05:21,364
+Ví dụ đầu tiên:
+
+107
+00:05:21,364 --> 00:05:22,458
+quy căn hai trên quy.
+
+108
+00:05:22,458 --> 00:05:27,042
+Mỗi phần tử sigma của nhóm Galois phải biến căn hai thành một nghiệm của x bình trừ hai,
+
+109
+00:05:27,042 --> 00:05:28,709
+tức là căn hai hoặc trừ căn hai.
+
+110
+00:05:28,709 --> 00:05:29,959
+Vậy chỉ có hai khả năng:
+
+111
+00:05:29,959 --> 00:05:34,074
+ánh xạ đồng nhất, và phép liên hợp biến a cộng b căn hai thành a trừ b căn hai.
+
+112
+00:05:35,416 --> 00:05:39,140
+Do đó nhóm Galois có hai phần tử, đẳng cấu với nhóm cyclic cấp hai.
+
+113
+00:05:39,140 --> 00:05:41,697
+Đúng bằng bậc của mở rộng, như định lý đã nói.
+
+114
+00:05:43,050 --> 00:05:45,110
+Để đối chiếu, xét quy căn bậc ba của hai.
+
+115
+00:05:45,110 --> 00:05:49,481
+Ảnh của căn bậc ba của hai phải là một nghiệm của x mũ ba trừ hai nằm trong trường này.
+
+116
+00:05:49,481 --> 00:05:53,853
+Nhưng trường này nằm trong tập số thực, mà x mũ ba trừ hai chỉ có đúng một nghiệm thực.
+
+117
+00:05:53,853 --> 00:05:55,964
+Vì vậy nhóm Galois chỉ gồm phần tử đơn vị:
+
+118
+00:05:55,964 --> 00:05:57,371
+một phần tử, nhỏ hơn bậc ba.
+
+119
+00:05:57,371 --> 00:05:59,280
+Mở rộng này không phải mở rộng Galois.
+
+120
+00:06:01,216 --> 00:06:02,003
+Ví dụ thứ hai:
+
+121
+00:06:02,003 --> 00:06:03,466
+L bằng quy căn hai căn ba.
+
+122
+00:06:03,466 --> 00:06:08,414
+Đây là trường phân rã của tích x bình trừ hai nhân x bình trừ ba, nên là mở rộng Galois,
+
+123
+00:06:08,414 --> 00:06:10,383
+và nhóm Galois có đúng bốn phần tử.
+
+124
+00:06:10,383 --> 00:06:14,713
+Mặt khác, mỗi phần tử được xác định bởi ảnh của căn hai, là cộng trừ căn hai,
+
+125
+00:06:14,713 --> 00:06:16,850
+và ảnh của căn ba, là cộng trừ căn ba.
+
+126
+00:06:16,850 --> 00:06:19,943
+Có tối đa bốn khả năng, nên cả bốn khả năng đều xảy ra.
+
+127
+00:06:21,283 --> 00:06:21,929
+Ta lập bảng.
+
+128
+00:06:21,929 --> 00:06:23,438
+Phần tử e giữ nguyên tất cả.
+
+129
+00:06:23,438 --> 00:06:25,377
+Xích ma đổi dấu căn hai, giữ căn ba.
+
+130
+00:06:25,377 --> 00:06:27,101
+Tau giữ căn hai, đổi dấu căn ba.
+
+131
+00:06:27,101 --> 00:06:28,609
+Và sigma tau đổi dấu cả hai.
+
+132
+00:06:28,609 --> 00:06:32,812
+Chú ý căn sáu bằng căn hai nhân căn ba, nên ảnh của căn sáu bằng tích các ảnh.
+
+133
+00:06:34,150 --> 00:06:37,089
+Áp dụng hai lần thì mỗi phép đổi dấu trở về đồng nhất,
+
+134
+00:06:37,089 --> 00:06:39,158
+nên mọi phần tử khác e đều có cấp hai.
+
+135
+00:06:39,158 --> 00:06:43,404
+Vì vậy nhóm Galois không cyclic, mà đẳng cấu với tích hai nhóm cyclic cấp hai,
+
+136
+00:06:43,404 --> 00:06:44,819
+gọi là nhóm bốn của Klein.
+
+137
+00:06:46,783 --> 00:06:48,102
+Giờ đến định lý cơ bản.
+
+138
+00:06:48,102 --> 00:06:50,968
+Cho L trên K là mở rộng Galois, với nhóm Galois G.
+
+139
+00:06:50,968 --> 00:06:54,523
+Với mỗi nhóm con H của G, ta định nghĩa trường cố định L mũ H,
+
+140
+00:06:54,523 --> 00:06:57,963
+gồm các phần tử của L được giữ nguyên bởi mọi phần tử của H.
+
+141
+00:06:59,316 --> 00:07:00,389
+Khẳng định thứ nhất:
+
+142
+00:07:00,389 --> 00:07:04,948
+phép gán H thành L mũ H là một song ánh giữa tập các nhóm con của G và tập các trường
+
+143
+00:07:04,948 --> 00:07:06,396
+trung gian nằm giữa K và L.
+
+144
+00:07:06,396 --> 00:07:09,507
+Ánh xạ ngược biến trường M thành nhóm Galois của L trên M.
+
+145
+00:07:09,507 --> 00:07:11,170
+Tương ứng này đảo ngược thứ tự:
+
+146
+00:07:11,170 --> 00:07:13,422
+nhóm càng lớn thì trường cố định càng nhỏ.
+
+147
+00:07:14,783 --> 00:07:16,434
+Khẳng định thứ hai, về bậc:
+
+148
+00:07:16,434 --> 00:07:21,877
+bậc của L trên L mũ H bằng cấp của H, và bậc của L mũ H trên K bằng chỉ số của H trong G.
+
+149
+00:07:23,216 --> 00:07:24,192
+Khẳng định thứ ba:
+
+150
+00:07:24,192 --> 00:07:28,367
+H là nhóm con chuẩn tắc của G khi và chỉ khi L mũ H trên K là mở rộng Galois.
+
+151
+00:07:28,367 --> 00:07:32,217
+Khi đó nhóm Galois của L mũ H trên K đẳng cấu với nhóm thương G chia H.
+
+152
+00:07:32,217 --> 00:07:32,651
+Tóm lại:
+
+153
+00:07:32,651 --> 00:07:36,935
+mọi câu hỏi về các trường trung gian được chuyển thành câu hỏi về các nhóm con,
+
+154
+00:07:36,935 --> 00:07:37,856
+dễ hơn rất nhiều.
+
+155
+00:07:39,816 --> 00:07:41,867
+Áp dụng cho ví dụ quy căn hai căn ba.
+
+156
+00:07:41,867 --> 00:07:44,416
+Bên phải là sơ đồ các nhóm con của nhóm Klein:
+
+157
+00:07:44,416 --> 00:07:48,240
+nhóm tầm thường ở trên cùng, ba nhóm con cấp hai sinh bởi sigma, tau,
+
+158
+00:07:48,240 --> 00:07:50,790
+và sigma tau ở giữa, và cả nhóm G ở dưới cùng.
+
+159
+00:07:50,790 --> 00:07:53,561
+Bên trái là sơ đồ các trường trung gian tương ứng.
+
+160
+00:07:53,561 --> 00:07:55,002
+Chú ý thứ tự bị lật ngược.
+
+161
+00:07:56,350 --> 00:07:56,718
+Cụ thể:
+
+162
+00:07:56,718 --> 00:08:01,088
+sigma giữ cố định căn ba, nên trường cố định của nhóm sinh bởi sigma là quy căn ba.
+
+163
+00:08:01,088 --> 00:08:03,984
+Tau giữ cố định căn hai, nên tương ứng với quy căn hai.
+
+164
+00:08:03,984 --> 00:08:08,460
+Còn sigma tau đổi dấu cả căn hai và căn ba, nên giữ nguyên tích của chúng là căn sáu,
+
+165
+00:08:08,460 --> 00:08:09,829
+tương ứng với quy căn sáu.
+
+166
+00:08:11,183 --> 00:08:11,655
+Kết luận:
+
+167
+00:08:11,655 --> 00:08:14,752
+vì nhóm Klein có đúng ba nhóm con thực sự không tầm thường,
+
+168
+00:08:14,752 --> 00:08:16,904
+nên có đúng ba trường trung gian thực sự.
+
+169
+00:08:16,904 --> 00:08:18,846
+Ta tìm được tất cả mà không cần đoán!
+
+170
+00:08:18,846 --> 00:08:21,260
+Và vì G giao hoán, mọi nhóm con đều chuẩn tắc,
+
+171
+00:08:21,260 --> 00:08:23,780
+nên cả ba trường đều là mở rộng Galois trên quy.
+
+172
+00:08:25,716 --> 00:08:27,091
+Bây giờ là một ví dụ lớn:
+
+173
+00:08:27,091 --> 00:08:28,411
+đa thức x mũ ba trừ hai.
+
+174
+00:08:28,411 --> 00:08:29,290
+Nó có ba nghiệm:
+
+175
+00:08:29,290 --> 00:08:32,810
+alpha bằng căn bậc ba của hai, alpha omega, và alpha omega bình,
+
+176
+00:08:32,810 --> 00:08:35,669
+trong đó omega là căn bậc ba nguyên thủy của đơn vị,
+
+177
+00:08:35,669 --> 00:08:38,583
+nghiệm của omega bình cộng omega cộng một bằng không.
+
+178
+00:08:38,583 --> 00:08:41,773
+Trên mặt phẳng phức, ba nghiệm tạo thành một tam giác đều.
+
+179
+00:08:43,116 --> 00:08:45,645
+Trường phân rã là L bằng quy của alpha và omega.
+
+180
+00:08:45,645 --> 00:08:47,278
+Ta đã biết quy alpha có bậc ba.
+
+181
+00:08:47,278 --> 00:08:50,123
+Ô mê ga không phải số thực, nên không thuộc quy alpha,
+
+182
+00:08:50,123 --> 00:08:54,653
+và nó là nghiệm của một đa thức bậc hai, vậy thêm omega vào làm bậc tăng đúng hai lần.
+
+183
+00:08:54,653 --> 00:08:57,129
+Theo định lý tháp, bậc của L trên quy bằng sáu.
+
+184
+00:08:58,483 --> 00:09:01,557
+Nhóm Galois hoán vị ba nghiệm, nên là nhóm con của ét ba.
+
+185
+00:09:01,557 --> 00:09:04,199
+Nhưng nó có sáu phần tử, bằng đúng cấp của ét ba.
+
+186
+00:09:04,199 --> 00:09:06,679
+Do đó nhóm Galois chính là toàn bộ nhóm ét ba:
+
+187
+00:09:06,679 --> 00:09:09,106
+mọi hoán vị của ba nghiệm đều được thực hiện.
+
+188
+00:09:11,049 --> 00:09:12,018
+Hai phần tử sinh.
+
+189
+00:09:12,018 --> 00:09:15,320
+Xích ma biến alpha thành alpha omega, và giữ nguyên omega.
+
+190
+00:09:15,320 --> 00:09:19,705
+Khi đó alpha đi đến alpha omega, rồi đến alpha omega bình, rồi quay về alpha:
+
+191
+00:09:19,705 --> 00:09:21,812
+đây là phép quay tam giác, có cấp ba.
+
+192
+00:09:23,149 --> 00:09:25,701
+Tau giữ nguyên alpha và biến omega thành omega bình.
+
+193
+00:09:25,701 --> 00:09:29,775
+Đây chính là phép liên hợp phức, giữ nguyên nghiệm thực và đổi chỗ hai nghiệm phức.
+
+194
+00:09:29,775 --> 00:09:32,229
+Nó có cấp hai, ứng với phép đối xứng của tam giác.
+
+195
+00:09:33,583 --> 00:09:34,563
+Kiểm tra quan hệ:
+
+196
+00:09:34,563 --> 00:09:38,947
+tau sigma tau tác động lên alpha cho alpha omega bình, giống hệt sigma bình.
+
+197
+00:09:38,947 --> 00:09:41,253
+Vậy tau sigma tau bằng sigma nghịch đảo:
+
+198
+00:09:41,253 --> 00:09:45,521
+đây đúng là quan hệ xác định nhóm ét ba, còn gọi là nhóm nhị diện cấp sáu.
+
+199
+00:09:45,521 --> 00:09:46,386
+Sáu phần tử là:
+
+200
+00:09:46,386 --> 00:09:49,616
+e, sigma, sigma bình, tau, sigma tau, và sigma bình tau.
+
+201
+00:09:51,583 --> 00:09:52,924
+Đây là sơ đồ tương ứng.
+
+202
+00:09:52,924 --> 00:09:53,740
+Nhóm ét ba có:
+
+203
+00:09:53,740 --> 00:09:57,414
+nhóm tầm thường, ba nhóm con cấp hai sinh bởi ba phép đối xứng,
+
+204
+00:09:57,414 --> 00:10:00,213
+nhóm con cấp ba a ba sinh bởi sigma, và cả nhóm.
+
+205
+00:10:00,213 --> 00:10:04,528
+Tổng cộng sáu nhóm con, nên có đúng sáu trường trung gian, kể cả quy và L.
+
+206
+00:10:05,883 --> 00:10:09,662
+Tau cố định alpha, nên tương ứng với quy alpha, có bậc ba trên quy,
+
+207
+00:10:09,662 --> 00:10:11,806
+đúng bằng chỉ số của nhóm con cấp hai.
+
+208
+00:10:11,806 --> 00:10:16,544
+Tương tự, sigma tau cố định alpha omega bình, và sigma bình tau cố định alpha omega.
+
+209
+00:10:16,544 --> 00:10:20,098
+Còn sigma cố định omega, nên nhóm a ba tương ứng với quy omega,
+
+210
+00:10:20,098 --> 00:10:22,636
+cũng chính là quy căn của trừ ba, có bậc hai.
+
+211
+00:10:23,983 --> 00:10:24,955
+Và phần chuẩn tắc:
+
+212
+00:10:24,955 --> 00:10:29,598
+a ba là nhóm con chuẩn tắc vì có chỉ số hai, nên quy omega trên quy là mở rộng Galois,
+
+213
+00:10:29,598 --> 00:10:33,162
+đúng vậy, nó là trường phân rã của omega bình cộng omega cộng một.
+
+214
+00:10:33,162 --> 00:10:37,428
+Còn nhóm sinh bởi tau không chuẩn tắc, nên quy alpha không phải mở rộng Galois,
+
+215
+00:10:37,428 --> 00:10:39,426
+khớp với điều ta đã thấy ở ví dụ một.
+
+216
+00:10:39,426 --> 00:10:39,912
+Thật đẹp!
+
+217
+00:10:41,849 --> 00:10:42,408
+Ví dụ bốn:
+
+218
+00:10:42,408 --> 00:10:43,694
+trường chia đường tròn.
+
+219
+00:10:43,694 --> 00:10:46,321
+Gọi zeta n là căn bậc n nguyên thủy của đơn vị.
+
+220
+00:10:46,321 --> 00:10:49,004
+Quy zeta n là trường phân rã của x mũ n trừ một.
+
+221
+00:10:49,004 --> 00:10:53,364
+Nhóm Galois của nó đẳng cấu với nhóm nhân các số dư nguyên tố cùng nhau với n.
+
+222
+00:10:53,364 --> 00:10:55,712
+Phần tử sigma k biến zeta thành zeta mũ k.
+
+223
+00:10:57,049 --> 00:10:57,881
+Với n bằng năm:
+
+224
+00:10:57,881 --> 00:11:02,262
+đa thức tối tiểu của zeta là x mũ bốn cộng x mũ ba cộng x bình cộng x cộng một.
+
+225
+00:11:02,262 --> 00:11:05,478
+Nhóm Galois là nhóm nhân modulo năm, được sinh bởi số hai,
+
+226
+00:11:05,478 --> 00:11:07,974
+vì các lũy thừa của hai là hai, bốn, ba, một.
+
+227
+00:11:07,974 --> 00:11:09,693
+Vậy đây là nhóm cyclic cấp bốn.
+
+228
+00:11:11,049 --> 00:11:15,188
+Nhóm cyclic cấp bốn có đúng một nhóm con cấp hai, gồm sigma một và sigma bốn,
+
+229
+00:11:15,188 --> 00:11:17,391
+mà sigma bốn chính là phép liên hợp phức.
+
+230
+00:11:17,391 --> 00:11:20,401
+Phần tử eta bằng zeta cộng zeta mũ bốn được giữ cố định,
+
+231
+00:11:20,401 --> 00:11:22,335
+và bằng hai lần cos bảy mươi hai độ.
+
+232
+00:11:22,335 --> 00:11:27,064
+Ta tính được eta là nghiệm của x bình cộng x trừ một, nên eta bằng trừ một cộng căn năm,
+
+233
+00:11:27,064 --> 00:11:27,548
+chia hai.
+
+234
+00:11:27,548 --> 00:11:30,074
+Vậy trường con bậc hai duy nhất là quy căn năm.
+
+235
+00:11:30,074 --> 00:11:33,352
+Đây cũng là lý do ngũ giác đều dựng được bằng thước và compa!
+
+236
+00:11:35,316 --> 00:11:35,939
+Ví dụ năm:
+
+237
+00:11:35,939 --> 00:11:36,874
+trường hữu hạn.
+
+238
+00:11:36,874 --> 00:11:42,231
+Trường ép p mũ n có p mũ n phần tử, là trường phân rã của x mũ p mũ n trừ x trên ép p,
+
+239
+00:11:42,231 --> 00:11:42,979
+và có bậc n.
+
+240
+00:11:44,316 --> 00:11:47,868
+Ánh xạ Frobenius, biến x thành x mũ p, là một tự đẳng cấu,
+
+241
+00:11:47,868 --> 00:11:51,786
+vì trong đặc số p ta có a cộng b, mũ p, bằng a mũ p cộng b mũ p:
+
+242
+00:11:51,786 --> 00:11:54,542
+các hệ số nhị thức ở giữa đều chia hết cho p.
+
+243
+00:11:54,542 --> 00:11:57,726
+Frobenius giữ cố định ép p, theo định lý Fermat nhỏ.
+
+244
+00:11:59,083 --> 00:11:59,551
+Định lý:
+
+245
+00:11:59,551 --> 00:12:04,059
+nhóm Galois của ép p mũ n trên ép p là nhóm cyclic cấp n, sinh bởi Frobenius.
+
+246
+00:12:04,059 --> 00:12:07,689
+Vì nhóm cyclic cấp n có đúng một nhóm con cho mỗi ước d của n,
+
+247
+00:12:07,689 --> 00:12:10,910
+nên các trường con tương ứng một một với các ước của n:
+
+248
+00:12:10,910 --> 00:12:14,071
+đó là ép p mũ d, là trường cố định của Frobenius mũ d.
+
+249
+00:12:16,016 --> 00:12:19,475
+Một nhóm G được gọi là giải được nếu có một dãy nhóm con lồng nhau,
+
+250
+00:12:19,475 --> 00:12:22,933
+đi từ nhóm tầm thường lên G, mỗi nhóm chuẩn tắc trong nhóm kế tiếp,
+
+251
+00:12:22,933 --> 00:12:25,153
+và mọi nhóm thương liên tiếp đều giao hoán.
+
+252
+00:12:26,516 --> 00:12:27,324
+Định lý Galois:
+
+253
+00:12:27,324 --> 00:12:31,902
+một đa thức hệ số hữu tỉ giải được bằng căn thức khi và chỉ khi nhóm Galois của nó là
+
+254
+00:12:31,902 --> 00:12:32,710
+nhóm giải được.
+
+255
+00:12:32,710 --> 00:12:33,141
+Ý tưởng:
+
+256
+00:12:33,141 --> 00:12:36,695
+mỗi lần lấy căn, ta thêm vào một mở rộng có nhóm Galois giao hoán,
+
+257
+00:12:36,695 --> 00:12:40,088
+nên một chuỗi căn thức tương ứng với một chuỗi các thương abel.
+
+258
+00:12:41,449 --> 00:12:45,857
+Ét ba giải được, với dãy a ba nằm trong ét ba, và các thương là cyclic cấp ba và cấp hai.
+
+259
+00:12:45,857 --> 00:12:47,739
+Điều này giải thích công thức Cardano.
+
+260
+00:12:47,739 --> 00:12:50,315
+Ét bốn cũng giải được, giải thích công thức Ferrari.
+
+261
+00:12:50,315 --> 00:12:51,454
+Nhưng ét năm thì không:
+
+262
+00:12:51,454 --> 00:12:54,722
+nhóm con a năm là nhóm đơn và không giao hoán, nên dãy bị tắc lại.
+
+263
+00:12:54,722 --> 00:12:57,100
+Vì vậy không thể có công thức chung cho bậc năm.
+
+264
+00:12:59,049 --> 00:13:03,263
+Để chỉ ra một đa thức cụ thể có nhóm Galois bằng ét năm, ta dùng bổ đề sau.
+
+265
+00:13:03,263 --> 00:13:08,151
+Nếu p là số nguyên tố, ép bất khả quy bậc p trên quy, và có đúng p trừ hai nghiệm thực,
+
+266
+00:13:08,151 --> 00:13:12,308
+tức là đúng hai nghiệm không thực, thì nhóm Galois của ép là toàn bộ ét p.
+
+267
+00:13:13,649 --> 00:13:14,195
+Chứng minh:
+
+268
+00:13:14,195 --> 00:13:17,618
+bậc của quy alpha bằng p, và theo định lý tháp nó chia hết cấp của G.
+
+269
+00:13:17,618 --> 00:13:21,437
+Theo định lý Cauchy, G chứa một phần tử cấp p, tức là một chu trình độ dài p.
+
+270
+00:13:21,437 --> 00:13:25,604
+Tiếp theo, phép liên hợp phức đổi chỗ hai nghiệm không thực và giữ nguyên các nghiệm
+
+271
+00:13:25,604 --> 00:13:27,092
+thực, nên nó là một chuyển vị.
+
+272
+00:13:27,092 --> 00:13:29,275
+Một kết quả quen thuộc trong lý thuyết nhóm:
+
+273
+00:13:29,275 --> 00:13:33,491
+khi p nguyên tố, một chu trình độ dài p và một chuyển vị bất kỳ sinh ra toàn bộ ét p.
+
+274
+00:13:35,449 --> 00:13:36,067
+Bài tập một.
+
+275
+00:13:36,067 --> 00:13:39,414
+Tìm đa thức tối tiểu của theta bằng căn hai cộng căn ba trên quy,
+
+276
+00:13:39,414 --> 00:13:42,092
+và chứng minh quy của theta bằng quy căn hai căn ba.
+
+277
+00:13:42,092 --> 00:13:44,563
+Bạn hãy tạm dừng video để thử tự giải trước nhé.
+
+278
+00:13:45,916 --> 00:13:46,410
+Lời giải.
+
+279
+00:13:46,410 --> 00:13:49,046
+Ta dùng bốn phần tử của nhóm Galois ở ví dụ hai.
+
+280
+00:13:49,046 --> 00:13:51,352
+Tác động lên theta, chúng cho bốn giá trị:
+
+281
+00:13:51,352 --> 00:13:54,922
+căn hai cộng căn ba, trừ căn hai cộng căn ba, căn hai trừ căn ba,
+
+282
+00:13:54,922 --> 00:13:56,349
+và trừ căn hai trừ căn ba.
+
+283
+00:13:56,349 --> 00:14:00,688
+Bốn giá trị này đôi một khác nhau, nên chỉ có phần tử đơn vị giữ cố định theta.
+
+284
+00:14:00,688 --> 00:14:05,080
+Vậy nhóm Galois của L trên quy theta là nhóm tầm thường, và theo định lý cơ bản,
+
+285
+00:14:05,080 --> 00:14:06,234
+quy theta chính là L.
+
+286
+00:14:07,583 --> 00:14:09,157
+Do đó bậc của theta bằng bốn,
+
+287
+00:14:09,157 --> 00:14:12,523
+và đa thức tối tiểu là tích của x trừ bốn giá trị liên hợp đó,
+
+288
+00:14:12,523 --> 00:14:14,640
+bằng x mũ bốn trừ mười x bình cộng một.
+
+289
+00:14:14,640 --> 00:14:15,672
+Kiểm tra trực tiếp:
+
+290
+00:14:15,672 --> 00:14:20,069
+theta bình bằng năm cộng hai căn sáu, nên theta bình trừ năm, tất cả bình phương,
+
+291
+00:14:20,069 --> 00:14:20,992
+bằng hai mươi tư.
+
+292
+00:14:20,992 --> 00:14:23,163
+Khai triển ra ta được đúng đa thức trên.
+
+293
+00:14:25,116 --> 00:14:25,825
+Bài tập hai.
+
+294
+00:14:25,825 --> 00:14:28,541
+Tìm nhóm Galois của x mũ bốn trừ hai trên quy.
+
+295
+00:14:29,883 --> 00:14:30,368
+Lời giải.
+
+296
+00:14:30,368 --> 00:14:32,091
+Gọi beta là căn bậc bốn của hai.
+
+297
+00:14:32,091 --> 00:14:36,292
+Bốn nghiệm là cộng trừ beta và cộng trừ i beta, nằm ở bốn đỉnh một hình vuông.
+
+298
+00:14:36,292 --> 00:14:38,284
+Trường phân rã là L bằng quy beta, i.
+
+299
+00:14:38,284 --> 00:14:42,916
+Theo Eisenstein với p bằng hai, x mũ bốn trừ hai bất khả quy, nên quy beta có bậc bốn.
+
+300
+00:14:42,916 --> 00:14:45,124
+Số i không thực nên không thuộc quy beta,
+
+301
+00:14:45,124 --> 00:14:47,925
+do đó bậc của L trên quy bằng bốn nhân hai bằng tám.
+
+302
+00:14:49,283 --> 00:14:51,776
+Xét sigma biến beta thành i beta, giữ nguyên i.
+
+303
+00:14:51,776 --> 00:14:54,163
+Nó quay bốn nghiệm theo vòng, nên có cấp bốn.
+
+304
+00:14:54,163 --> 00:14:57,876
+Xét tau là liên hợp phức, giữ beta, biến i thành trừ i; nó có cấp hai.
+
+305
+00:14:57,876 --> 00:15:01,855
+Ta tính tau sigma tau của beta, được trừ i beta, bằng sigma mũ ba của beta.
+
+306
+00:15:01,855 --> 00:15:03,977
+Vậy tau sigma tau bằng sigma nghịch đảo.
+
+307
+00:15:03,977 --> 00:15:08,698
+Nhóm cấp tám sinh bởi một phép quay cấp bốn và một phép đối xứng với quan hệ này chính là
+
+308
+00:15:08,698 --> 00:15:11,403
+nhóm nhị diện đê bốn, nhóm đối xứng của hình vuông.
+
+309
+00:15:11,403 --> 00:15:12,146
+Rất trực quan:
+
+310
+00:15:12,146 --> 00:15:14,639
+nhóm Galois tác động lên hình vuông các nghiệm!
+
+311
+00:15:16,583 --> 00:15:17,165
+Bài tập ba.
+
+312
+00:15:17,165 --> 00:15:19,918
+Tìm tất cả các trường con của trường ép sáu mươi tư.
+
+313
+00:15:19,918 --> 00:15:21,877
+Hỏi ép bốn có nằm trong ép tám không?
+
+314
+00:15:23,216 --> 00:15:23,769
+Lời giải.
+
+315
+00:15:23,769 --> 00:15:28,684
+Sáu mươi tư bằng hai mũ sáu, nên nhóm Galois trên ép hai là nhóm cyclic cấp sáu,
+
+316
+00:15:28,684 --> 00:15:29,851
+sinh bởi Frobenius.
+
+317
+00:15:29,851 --> 00:15:32,124
+Các ước của sáu là một, hai, ba, sáu.
+
+318
+00:15:32,124 --> 00:15:33,906
+Do đó có đúng bốn trường con:
+
+319
+00:15:33,906 --> 00:15:36,486
+ép hai, ép bốn, ép tám, và ép sáu mươi tư.
+
+320
+00:15:37,849 --> 00:15:40,907
+Cụ thể, ép tám là trường cố định của Frobenius mũ ba,
+
+321
+00:15:40,907 --> 00:15:43,098
+tức là tập nghiệm của x mũ tám bằng x.
+
+322
+00:15:43,098 --> 00:15:45,463
+Ép bốn là tập nghiệm của x mũ bốn bằng x.
+
+323
+00:15:45,463 --> 00:15:47,367
+Và ép bốn không nằm trong ép tám:
+
+324
+00:15:47,367 --> 00:15:50,539
+nếu có, theo định lý tháp, hai phải chia hết ba, vô lý.
+
+325
+00:15:50,539 --> 00:15:54,115
+Trong sơ đồ, hai nhánh ép bốn và ép tám chỉ gặp nhau ở ép hai.
+
+326
+00:15:56,049 --> 00:15:57,515
+Bài tập bốn, bài toán lịch sử.
+
+327
+00:15:57,515 --> 00:16:01,715
+Chứng minh phương trình x mũ năm trừ sáu x cộng ba bằng không không giải được bằng căn
+
+328
+00:16:01,715 --> 00:16:01,959
+thức.
+
+329
+00:16:03,316 --> 00:16:03,781
+Lời giải.
+
+330
+00:16:03,781 --> 00:16:04,245
+Bước một:
+
+331
+00:16:04,245 --> 00:16:05,948
+áp dụng Eisenstein với p bằng ba.
+
+332
+00:16:05,948 --> 00:16:10,282
+Ba chia hết trừ sáu và chia hết ba, chín không chia hết ba, nên đa thức bất khả quy.
+
+333
+00:16:10,282 --> 00:16:10,747
+Bước hai:
+
+334
+00:16:10,747 --> 00:16:14,668
+đạo hàm năm x mũ bốn trừ sáu chỉ có hai nghiệm thực, nên theo định lý Rolle,
+
+335
+00:16:14,668 --> 00:16:16,113
+ép có tối đa ba nghiệm thực.
+
+336
+00:16:16,113 --> 00:16:16,526
+Bước ba:
+
+337
+00:16:16,526 --> 00:16:20,499
+ép tại trừ hai bằng trừ mười bảy, tại trừ một bằng tám, tại một bằng trừ hai,
+
+338
+00:16:20,499 --> 00:16:21,789
+tại hai bằng hai mươi ba.
+
+339
+00:16:21,789 --> 00:16:25,607
+Đổi dấu ba lần, nên có đúng ba nghiệm thực, và do đó đúng hai nghiệm phức.
+
+340
+00:16:26,949 --> 00:16:27,407
+Bước bốn:
+
+341
+00:16:27,407 --> 00:16:31,116
+theo bổ đề với p bằng năm, nhóm Galois của ép là ét năm, không giải được.
+
+342
+00:16:31,116 --> 00:16:34,572
+Vậy theo định lý Galois, phương trình không giải được bằng căn thức.
+
+343
+00:16:34,572 --> 00:16:34,877
+Chú ý:
+
+344
+00:16:34,877 --> 00:16:37,163
+nghiệm vẫn tồn tại, như bạn thấy trên đồ thị,
+
+345
+00:16:37,163 --> 00:16:40,974
+nhưng không thể biểu diễn bằng cộng trừ nhân chia và căn thức từ các hệ số.
+
+346
+00:16:42,916 --> 00:16:43,501
+Bài tập năm.
+
+347
+00:16:43,501 --> 00:16:45,793
+Cho zeta là căn bậc bảy nguyên thủy của đơn vị.
+
+348
+00:16:45,793 --> 00:16:47,549
+Tìm trường con bậc hai của quy zeta.
+
+349
+00:16:48,883 --> 00:16:49,397
+Lời giải.
+
+350
+00:16:49,397 --> 00:16:54,483
+Nhóm Galois là nhóm nhân modulo bảy, sinh bởi ba, vì các lũy thừa của ba là ba, hai, sáu,
+
+351
+00:16:54,483 --> 00:16:55,283
+bốn, năm, một.
+
+352
+00:16:55,283 --> 00:16:56,655
+Vậy G là cyclic cấp sáu.
+
+353
+00:16:56,655 --> 00:17:01,227
+Trường con bậc hai tương ứng với nhóm con có chỉ số hai, tức là nhóm con cấp ba,
+
+354
+00:17:01,227 --> 00:17:05,056
+đó là H gồm một, hai, bốn, chính là các số chính phương modulo bảy.
+
+355
+00:17:06,416 --> 00:17:09,926
+Xét chu kỳ Gauss eta bằng zeta cộng zeta bình cộng zeta mũ bốn.
+
+356
+00:17:09,926 --> 00:17:12,767
+Nhóm H hoán vị ba số hạng này, nên giữ cố định eta.
+
+357
+00:17:12,767 --> 00:17:15,052
+Gọi eta phẩy là tổng ba lũy thừa còn lại.
+
+358
+00:17:15,052 --> 00:17:19,676
+Tổng eta cộng eta phẩy bằng tổng mọi căn bậc bảy khác một của đơn vị, bằng trừ một.
+
+359
+00:17:19,676 --> 00:17:23,186
+Nhân ra, tích eta nhân eta phẩy bằng ba cộng tổng đó, bằng hai.
+
+360
+00:17:23,186 --> 00:17:28,088
+Vậy eta là nghiệm của x bình cộng x cộng hai, nên eta bằng trừ một cộng căn của trừ bảy,
+
+361
+00:17:28,088 --> 00:17:28,590
+chia hai.
+
+362
+00:17:28,590 --> 00:17:29,091
+Kết luận:
+
+363
+00:17:29,091 --> 00:17:32,155
+trường con bậc hai của quy zeta bảy là quy căn trừ bảy.
+
+364
+00:17:34,116 --> 00:17:36,502
+Tổng kết lại, đây là quy trình tính nhóm Galois.
+
+365
+00:17:36,502 --> 00:17:36,701
+Một:
+
+366
+00:17:36,701 --> 00:17:38,341
+tìm các nghiệm và trường phân rã.
+
+367
+00:17:38,341 --> 00:17:38,539
+Hai:
+
+368
+00:17:38,539 --> 00:17:42,714
+tính bậc của mở rộng bằng đa thức tối tiểu và định lý tháp; đó cũng là cấp của nhóm.
+
+369
+00:17:42,714 --> 00:17:42,863
+Ba:
+
+370
+00:17:42,863 --> 00:17:44,851
+liệt kê ảnh có thể của các phần tử sinh,
+
+371
+00:17:44,851 --> 00:17:47,833
+nhớ rằng chúng phải là nghiệm của cùng một đa thức tối tiểu.
+
+372
+00:17:47,833 --> 00:17:48,032
+Bốn:
+
+373
+00:17:48,032 --> 00:17:51,014
+nhận dạng nhóm qua cấp, cấp của các phần tử, và các quan hệ.
+
+374
+00:17:51,014 --> 00:17:51,213
+Năm:
+
+375
+00:17:51,213 --> 00:17:53,648
+dùng định lý cơ bản để tìm mọi trường trung gian.
+
+376
+00:17:53,648 --> 00:17:53,996
+Và sáu:
+
+377
+00:17:53,996 --> 00:17:57,127
+nhóm giải được tương đương với phương trình giải được bằng căn.
+
+378
+00:17:58,483 --> 00:18:02,368
+Để tự luyện, bạn hãy thử tìm nhóm Galois của x mũ ba trừ ba x cộng một,
+
+379
+00:18:02,368 --> 00:18:05,925
+gợi ý là biệt thức của nó bằng tám mươi mốt, một số chính phương.
+
+380
+00:18:05,925 --> 00:18:08,770
+Và nhóm Galois của x mũ bốn trừ năm x bình cộng sáu.
+
+381
+00:18:08,770 --> 00:18:11,451
+Cảm ơn các bạn đã theo dõi, chúc các bạn học tốt!
+
+382
+00:18:13,416 --> 00:18:15,529
+Hẹn gặp lại các bạn trong video tiếp theo.
+

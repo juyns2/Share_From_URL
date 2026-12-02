@@ -1,0 +1,35 @@
+# Video bài giảng: Lý thuyết Galois (tiếng Việt)
+
+`Ly_thuyet_Galois.mp4` là video thuyết minh tiếng Việt, 1080p, kèm phụ đề tiếng Việt (bật/tắt trong trình phát; bản rời là `Ly_thuyet_Galois.srt`).
+
+## Nội dung
+1. **Mở đầu**: vì sao không có công thức nghiệm tổng quát cho phương trình bậc 5
+2. **Nền tảng**: trường, mở rộng trường, bậc, định lý tháp, đa thức tối tiểu, tiêu chuẩn Eisenstein, trường phân rã, mở rộng Galois
+3. **Nhóm Galois**: định nghĩa; Ví dụ 1 là `Q(√2)` và `Q(∛2)`; Ví dụ 2 là `Q(√2,√3)` với nhóm Klein V₄
+4. **Định lý cơ bản** của lý thuyết Galois, kèm sơ đồ tương ứng giữa nhóm con và trường trung gian
+5. **Các ví dụ lớn**: `x³−2` (nhóm S₃), trường chia đường tròn `Q(ζ₅)`, trường hữu hạn và Frobenius
+6. **Giải được bằng căn**: nhóm giải được, S₅ không giải được, bổ đề về nhóm S_p
+7. **5 bài tập có lời giải**:
+   - Bài 1: đa thức tối tiểu của `√2+√3`, chứng minh `Q(√2+√3)=Q(√2,√3)`
+   - Bài 2: nhóm Galois của `x⁴−2` là D₄
+   - Bài 3: các trường con của `F₆₄`
+   - Bài 4: `x⁵−6x+3` không giải được bằng căn
+   - Bài 5: trường con bậc 2 của `Q(ζ₇)` là `Q(√−7)`
+8. **Tổng kết** quy trình tính nhóm Galois, kèm bài tự luyện
+
+## Âm thanh (miễn phí)
+- **Giọng đọc**: [Piper TTS](https://github.com/rhasspy/piper), mã nguồn mở, chạy offline, giọng `vi_VN-vais1000-medium`.
+- **Nhạc nền và tiếng chuông chuyển cảnh**: tổng hợp bằng code trong `build.py` (sóng sine, hợp âm Cmaj7–Am7–Fmaj7–G6). Không lấy từ nguồn nào khác nên không có vấn đề bản quyền.
+
+## Dựng lại video
+```bash
+pip install matplotlib numpy scipy pillow piper-tts
+# tải giọng đọc tiếng Việt:
+curl -LO https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2
+tar xjf vits-piper-vi_VN-vais1000-medium.tar.bz2
+python3 build.py work/ vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx Ly_thuyet_Galois.mp4
+```
+- `content.py`: nội dung từng slide và lời thoại. Muốn sửa bài giảng thì sửa file này.
+- `figs.py`: các hình vẽ (sơ đồ Galois, nghiệm trên mặt phẳng phức, đồ thị).
+- `render.py`: vẽ khung hình 1920×1080.
+- `build.py`: tạo giọng đọc, nhạc nền, phụ đề và ghép video bằng ffmpeg.
