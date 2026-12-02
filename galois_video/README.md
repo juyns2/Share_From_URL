@@ -18,16 +18,14 @@
 8. **Tổng kết** quy trình tính nhóm Galois, kèm bài tự luyện
 
 ## Âm thanh (miễn phí)
-- **Giọng đọc**: [Piper TTS](https://github.com/rhasspy/piper), mã nguồn mở, chạy offline, giọng `vi_VN-vais1000-medium`.
+- **Giọng đọc**: giọng neural tiếng Việt `vi-VN-HoaiMyNeural` của Microsoft Edge (tính năng Đọc to miễn phí), gọi qua thư viện [edge-tts](https://github.com/rany2/edge-tts). Nếu không có mạng, có thể dùng giọng offline [Piper](https://github.com/rhasspy/piper) `vi_VN-vais1000-medium`, nhưng giọng này nghe giống máy hơn.
 - **Nhạc nền và tiếng chuông chuyển cảnh**: tổng hợp bằng code trong `build.py` (sóng sine, hợp âm Cmaj7–Am7–Fmaj7–G6). Không lấy từ nguồn nào khác nên không có vấn đề bản quyền.
 
 ## Dựng lại video
 ```bash
-pip install matplotlib numpy scipy pillow piper-tts
-# tải giọng đọc tiếng Việt:
-curl -LO https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2
-tar xjf vits-piper-vi_VN-vais1000-medium.tar.bz2
-python3 build.py work/ vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx Ly_thuyet_Galois.mp4
+pip install matplotlib numpy scipy pillow edge-tts
+# giọng nữ HoaiMy (dùng cho video này); giọng nam: edge:vi-VN-NamMinhNeural
+python3 build.py work/ edge:vi-VN-HoaiMyNeural Ly_thuyet_Galois.mp4
 ```
 - `content.py`: nội dung từng slide và lời thoại. Muốn sửa bài giảng thì sửa file này.
 - `figs.py`: các hình vẽ (sơ đồ Galois, nghiệm trên mặt phẳng phức, đồ thị).

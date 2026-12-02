@@ -1,6 +1,8 @@
-"""Dựng video: lời đọc (Piper TTS offline) + nhạc nền tự tổng hợp + ghép khung hình bằng ffmpeg.
+"""Dựng video: lời đọc (giọng neural Edge TTS hoặc Piper offline) + nhạc nền tự tổng hợp + ghép khung hình bằng ffmpeg.
 
-Cách dùng:  python3 build.py <thư_mục_làm_việc> <đường_dẫn_model_piper.onnx> <file_mp4_đầu_ra>
+Cách dùng:  python3 build.py <thư_mục_làm_việc> <giọng> <file_mp4_đầu_ra>
+  <giọng> = edge:vi-VN-HoaiMyNeural (nữ, mặc định khuyên dùng), edge:vi-VN-NamMinhNeural (nam),
+            hoặc đường dẫn model Piper .onnx (offline).
 """
 import os
 import re
@@ -9,7 +11,7 @@ import sys
 import wave
 
 import numpy as np
-from scipy.signal import resample_poly, butter, sosfilt
+from scipy.signal import butter, sosfilt
 
 sys.path.insert(0, os.path.dirname(__file__))
 from content import SLIDES  # noqa: E402
@@ -23,11 +25,18 @@ TAIL = 0.8    # khoảng lặng sau lời đọc
 SLIDE_EXTRA = 0.6
 
 
-def tts_all(work, model):
+def _load_wav_any(path):
+    """Đọc file âm thanh bất kỳ (wav/mp3) thành mảng float32 mono ở tần số SR."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+
+
+def _tts_piper(work, model):
     from piper import PiperVoice, SynthesisConfig
     voice = PiperVoice.load(model)
     cfg = SynthesisConfig(length_scale=1.06, noise_scale=0.6, noise_w_scale=0.8)
-    out = {}
+    files = {}
     for si, s in enumerate(SLIDES):
         for k, step in enumerate(s["steps"]):
             p = os.path.join(work, "voice", f"s{si:02d}_{k}.wav")
@@ -35,11 +44,54 @@ def tts_all(work, model):
                 os.makedirs(os.path.dirname(p), exist_ok=True)
                 with wave.open(p, "wb") as w:
                     voice.synthesize_wav(step["say"], w, syn_config=cfg)
-            with wave.open(p, "rb") as w:
-                sr = w.getframerate()
-                a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-            g = np.gcd(SR, sr)
-            out[(si, k)] = resample_poly(a, SR // g, sr // g).astype(np.float32)
+            files[(si, k)] = p
+    return files
+
+
+def _tts_edge(work, voice_name):
+    """Giọng neural tiếng Việt (Microsoft Edge Read Aloud, miễn phí) qua thư viện edge-tts."""
+    import asyncio
+    import edge_tts
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    files = {}
+
+    async def one(text, path):
+        for attempt in range(5):
+            try:
+                await edge_tts.Communicate(text, voice_name, rate=EDGE_RATE, proxy=proxy).save(path)
+                if os.path.getsize(path) > 0:
+                    return
+            except Exception as e:  # mạng chập chờn: thử lại
+                print("  thử lại", os.path.basename(path), e)
+            await asyncio.sleep(2 * (attempt + 1))
+        raise RuntimeError("TTS thất bại: " + path)
+
+    for si, s in enumerate(SLIDES):
+        for k, step in enumerate(s["steps"]):
+            p = os.path.join(work, "voice_" + voice_name, f"s{si:02d}_{k}.mp3")
+            if not os.path.exists(p) or os.path.getsize(p) == 0:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                asyncio.run(one(step["say"], p))
+            files[(si, k)] = p
+    return files
+
+
+EDGE_RATE = "-5%"
+
+
+def tts_all(work, model):
+    """model: đường dẫn .onnx của Piper, hoặc 'edge:<tên giọng>' (vd. edge:vi-VN-HoaiMyNeural)."""
+    if model.startswith("edge:"):
+        files = _tts_edge(work, model[5:])
+    else:
+        files = _tts_piper(work, model)
+    out = {}
+    for key, p in files.items():
+        a = _load_wav_any(p)
+        nz = np.nonzero(np.abs(a) > 0.003)[0]  # cắt khoảng lặng thừa ở hai đầu
+        if len(nz):
+            a = a[max(0, nz[0] - int(0.05 * SR)): nz[-1] + int(0.1 * SR)]
+        out[key] = a
     return out
 
 

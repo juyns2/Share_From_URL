@@ -74,7 +74,7 @@ def render_frame(slide, si, upto, total, path):
     elif kind == "end":
         fig.text(0.5, 0.55, "Cảm ơn các bạn đã theo dõi!", fontsize=64, color=F.YEL, ha="center", weight="bold")
         fig.text(0.5, 0.42, "Chúc các bạn học tốt Lý thuyết Galois", fontsize=34, color=F.FG, ha="center")
-        fig.text(0.5, 0.14, "Giọng đọc: Piper TTS (mã nguồn mở)  ·  Nhạc nền & hiệu ứng: tự tổng hợp, miễn phí bản quyền",
+        fig.text(0.5, 0.14, "Giọng đọc: Microsoft Edge TTS (HoaiMy)  ·  Nhạc nền & hiệu ứng: tự tổng hợp, miễn phí bản quyền",
                  fontsize=20, color=F.DIM, ha="center")
     else:
         fig.text(0.05, 0.935, slide["title"], fontsize=40, color=F.YEL, va="center", weight="bold")
