@@ -111,6 +111,19 @@ aside h2 { margin: 0; padding: 14px 16px 10px; font-size: 1rem; }
 .chap .t { font-family: var(--mono); font-size: .78rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .chap.cur { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--gold); }
 .chap.cur .name { color: var(--gold); font-weight: 600; }
+/* Phóng to dự phòng khi khung nhúng chặn Fullscreen API (vd. app Claude trên điện thoại) */
+.player.pseudo-fs { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1000;
+  border-radius: 0; background: #000; max-width: none; margin: 0; }
+.player.pseudo-fs .stage { aspect-ratio: auto; height: 100%; max-width: none; }
+.player.pseudo-fs .bar { position: absolute; background: linear-gradient(transparent, rgba(4, 10, 20, .92) 55%);
+  padding: 26px max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.player.pseudo-fs.idle .bar { opacity: 0; }
+.player.pseudo-fs .tapzone { inset: 0 0 64px 0; }
+.player.pseudo-fs .bigplay { transform: translate(-50%, -50%); }
+@media (orientation: portrait) {
+  .player.pseudo-fs { width: 100vh; width: 100dvh; height: 100vw; left: 100vw; transform-origin: top left; transform: rotate(90deg); }
+}
+html.fs-lock, html.fs-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .bar, .flash { transition: none; } }
 </style>
 
@@ -322,7 +335,12 @@ aside h2 { margin: 0; padding: 14px 16px 10px; font-size: 1rem; }
     if (v.buffered.length && d) $("buf").style.width = (v.buffered.end(v.buffered.length - 1) / d * 100) + "%";
     markChapter();
   }
-  const posAt = e => { const r = seek.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+  const rotated = () => isPseudo() && getComputedStyle(player).transform !== "none";
+  const posAt = e => {
+    const r = seek.getBoundingClientRect();
+    const f = rotated() ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+    return Math.min(1, Math.max(0, f));
+  };
   let dragging = false;
   seek.addEventListener("pointerdown", e => { dragging = true; seek.setPointerCapture(e.pointerId); go(posAt(e) * v.duration); });
   seek.addEventListener("pointermove", e => {
@@ -361,11 +379,31 @@ aside h2 { margin: 0; padding: 14px 16px 10px; font-size: 1rem; }
   setCC(store.get("galois-cc") !== "0");
 
   // ----- toàn màn hình
+  const FS_ON = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', FS_OFF = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+  const fsIcon = on => { $("fs").querySelector("svg").innerHTML = on ? FS_OFF : FS_ON; $("fs").setAttribute("aria-label", on ? "Thoát phóng to" : "Toàn màn hình"); };
+  const isPseudo = () => player.classList.contains("pseudo-fs");
+  function pseudo(on) {
+    player.classList.toggle("pseudo-fs", on);
+    document.documentElement.classList.toggle("fs-lock", on);
+    fsIcon(on); poke();
+  }
   $("fs").onclick = () => {
-    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
-    if (player.requestFullscreen) player.requestFullscreen().catch(() => { v.webkitEnterFullscreen && v.webkitEnterFullscreen(); });
-    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    if (isPseudo()) { pseudo(false); return; }
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document); return;
+    }
+    const req = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try {
+        const r = req.call(player);
+        if (r && r.then) r.then(() => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} })
+                         .catch(() => pseudo(true));
+        return;
+      } catch (e) { /* rơi xuống chế độ dự phòng */ }
+    }
+    pseudo(true);
   };
+  document.addEventListener("fullscreenchange", () => fsIcon(!!document.fullscreenElement));
 
   // ----- ẩn thanh điều khiển khi đang xem
   let idleT;
@@ -385,6 +423,7 @@ aside h2 { margin: 0; padding: 14px 16px 10px; font-size: 1rem; }
     }
     else if (k === "c") cc.click();
     else if (k === "f") $("fs").click();
+    else if (k === "escape" && isPseudo()) pseudo(false);
     poke();
   });
   window.addEventListener("blur", () => boost(false));
