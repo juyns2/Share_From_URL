@@ -1,0 +1,403 @@
+<title>Lý thuyết Galois</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Bố cục: trình phát lớn bên trái, mục lục chương bên phải; trên điện thoại xếp chồng. Một giao diện tối duy nhất, cùng màu với slide. */
+:root {
+  --bg: #0b1524;
+  --panel: #12213a;
+  --panel-2: #182b48;
+  --line: #243a5c;
+  --fg: #e8eef7;
+  --muted: #8fa3bd;
+  --accent: #7fdbff;
+  --gold: #ffd166;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+h1 { font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--gold); text-wrap: balance; }
+header p { margin: 0; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- trình phát ---------- */
+.player { position: relative; background: #000; border-radius: 12px; overflow: hidden; max-width: 100%;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+.player video::cue { font-family: var(--font); font-size: 0.95em; background: rgba(0,0,0,.72); color: #fff; }
+.player:fullscreen { border-radius: 0; width: 100%; height: 100%; }
+.player:fullscreen .stage { aspect-ratio: auto; height: 100%; }
+.player:fullscreen .bar { position: absolute; }
+.tapzone { position: absolute; inset: 0 0 64px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.tapzone > div { position: relative; }
+.flash { position: absolute; top: 50%; transform: translate(-50%, -50%); left: 50%; padding: 10px 16px; border-radius: 999px;
+  background: rgba(10, 20, 36, .78); color: #fff; font-weight: 600; font-size: 1rem; opacity: 0; transition: opacity .25s;
+  pointer-events: none; white-space: nowrap; }
+.flash.show { opacity: 1; }
+.speed-badge { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px;
+  background: rgba(10, 20, 36, .85); color: var(--gold); font-weight: 700; font-size: .95rem; pointer-events: none; }
+.bigplay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); width: 76px; height: 76px; border-radius: 50%;
+  border: 0; background: rgba(127, 219, 255, .92); color: #0b1524; cursor: pointer; display: grid; place-items: center; }
+.bigplay svg { width: 34px; height: 34px; margin-left: 4px; }
+
+.bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 8px;
+  background: linear-gradient(transparent, rgba(4, 10, 20, .92) 55%); transition: opacity .3s; }
+.player.idle .bar { opacity: 0; }
+.player.idle { cursor: none; }
+.seek { position: relative; height: 18px; cursor: pointer; touch-action: none; }
+.seek .track { position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
+.seek .buf { position: absolute; left: 0; top: 7px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); }
+.seek .done { position: absolute; left: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--accent); }
+.seek .knob { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); }
+.seek .tick { position: absolute; top: 7px; width: 2px; height: 4px; background: rgba(4, 10, 20, .9); }
+.seek:hover .track, .seek:hover .buf, .seek:hover .done, .seek:hover .tick { top: 6px; height: 6px; }
+.seek .tip { position: absolute; bottom: 22px; transform: translateX(-50%); background: var(--panel-2); color: var(--fg);
+  padding: 5px 9px; border-radius: 6px; font-size: .8rem; white-space: nowrap; pointer-events: none; max-width: 70vw;
+  overflow: hidden; text-overflow: ellipsis; }
+.controls { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.controls .grow { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 40px; min-width: 40px; padding: 0 8px;
+  border: 0; border-radius: 8px; background: transparent; color: #fff; font: 600 .85rem var(--font); cursor: pointer; }
+.btn:hover { background: rgba(255,255,255,.12); }
+.btn:focus-visible, .chap:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn svg { width: 22px; height: 22px; }
+.btn.on { color: var(--accent); }
+.time { font-family: var(--mono); font-size: .8rem; color: #dbe6f3; padding: 0 6px; font-variant-numeric: tabular-nums; }
+select.rate { height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(10,20,36,.8);
+  color: #fff; font: 600 .85rem var(--font); padding: 0 6px; cursor: pointer; }
+@media (max-width: 560px) {
+  .bar { position: static; background: #06101d; padding: 6px 6px 4px; }
+  .player.idle .bar { opacity: 1; }
+  .player.idle { cursor: auto; }
+  .tapzone { inset: 0; }
+  .bigplay { transform: translate(-50%, -50%); width: 64px; height: 64px; }
+  .btn { height: 36px; min-width: 34px; padding: 0 4px; }
+  .time { font-size: .72rem; padding: 0 2px; }
+  .hide-sm { display: none; }
+}
+
+/* ---------- dưới video ---------- */
+.below { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; color: var(--muted); font-size: .88rem; }
+.resume { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 8px; padding: 8px 12px;
+  font: 500 .88rem var(--font); cursor: pointer; }
+.resume:hover { border-color: var(--accent); }
+.help { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.help h2 { margin: 0 0 8px; font-size: .95rem; color: var(--gold); }
+.help ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); line-height: 1.5; }
+.help b { color: var(--fg); font-weight: 600; }
+kbd { font-family: var(--mono); font-size: .78rem; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--fg); }
+
+/* ---------- mục lục ---------- */
+aside { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+aside h2 { margin: 0; padding: 14px 16px 10px; font-size: 1rem; }
+.chaps { max-height: min(70vh, 640px); overflow-y: auto; padding: 0 8px 10px; }
+@media (max-width: 900px) { .chaps { max-height: none; } }
+.part { margin: 12px 8px 4px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.chap { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: baseline; width: 100%; text-align: left;
+  background: transparent; border: 0; border-radius: 8px; padding: 8px; color: var(--fg); font: 400 .9rem/1.35 var(--font); cursor: pointer; }
+.chap:hover { background: var(--panel-2); }
+.chap .t { font-family: var(--mono); font-size: .78rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.chap.cur { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--gold); }
+.chap.cur .name { color: var(--gold); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .bar, .flash { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Lý thuyết Galois</h1>
+    <p>Bài giảng 23 phút · giải thích, ví dụ và 5 bài tập có lời giải</p>
+  </header>
+
+  <div class="layout">
+    <section>
+      <div class="player" id="player">
+        <div class="stage">
+        <video id="v" preload="metadata" playsinline>
+          <source src="galois.mp4" type="video/mp4">
+          <track id="trk" kind="subtitles" srclang="vi" label="Tiếng Việt" default>
+        </video>
+        <div class="tapzone" id="tapzone">
+          <div data-zone="left"><span class="flash" id="flashL">« 10 giây</span></div>
+          <div data-zone="mid"><span class="flash" id="flashM"></span></div>
+          <div data-zone="right"><span class="flash" id="flashR">10 giây »</span></div>
+        </div>
+        <div class="speed-badge" id="badge" hidden>2× ▸▸ đang tua nhanh</div>
+        <button class="bigplay" id="bigplay" aria-label="Phát video">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </button>
+        </div>
+        <div class="bar" id="bar">
+          <div class="seek" id="seek" role="slider" aria-label="Thanh tua video" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="track"></div><div class="buf" id="buf"></div><div class="done" id="done"></div>
+            <div id="ticks"></div><div class="knob" id="knob"></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <div class="controls">
+            <button class="btn" id="play" aria-label="Phát / tạm dừng (phím cách)"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <button class="btn" id="back" aria-label="Lùi 10 giây"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>10</button>
+            <button class="btn" id="fwd" aria-label="Tới 10 giây">10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+            <button class="btn hide-sm" id="prevCh" aria-label="Chương trước"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button class="btn hide-sm" id="nextCh" aria-label="Chương sau"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <span class="time" id="time">0:00 / 0:00</span>
+            <span class="grow"></span>
+            <label class="hide-sm" for="rate" style="color:#cfdbe9;font-size:.8rem;margin-right:2px">Tốc độ</label>
+            <select class="rate" id="rate" aria-label="Tốc độ phát">
+              <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+            </select>
+            <button class="btn on" id="cc" aria-label="Bật / tắt phụ đề" aria-pressed="true">CC</button>
+            <button class="btn" id="fs" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="below">
+        <span id="curChap">Chương hiện tại: —</span>
+        <button class="resume" id="resume" hidden></button>
+      </div>
+
+      <div class="help">
+        <h2>Cách điều khiển</h2>
+        <ul>
+          <li><b>Chạm và giữ</b> trên video để xem nhanh 2×, thả tay để trở về tốc độ cũ.</li>
+          <li><b>Chạm 2 lần</b> vào bên trái hoặc bên phải video để lùi hoặc tới 10 giây.</li>
+          <li><b>Kéo thanh tiến độ</b> để tua. Các vạch nhỏ trên thanh là đầu mỗi chương.</li>
+          <li>Bàn phím: <kbd>Space</kbd> phát/dừng, <kbd>←</kbd> <kbd>→</kbd> lùi/tới 10 giây, <kbd>&lt;</kbd> <kbd>&gt;</kbd> đổi tốc độ, <kbd>C</kbd> phụ đề, <kbd>F</kbd> toàn màn hình.</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside>
+      <h2>Mục lục</h2>
+      <div class="chaps" id="chaps"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Thời điểm bắt đầu mỗi chương (giây), lấy từ lúc dựng video.
+  const RAW = [
+    [0, "", "Mở đầu bài giảng"],
+    [24.8, "Mở đầu", "Vì sao cần lý thuyết Galois?"],
+    [74.97, "Mở đầu", "Lộ trình bài học"],
+    [96.47, "Phần 1 · Nền tảng", "Trường và mở rộng trường"],
+    [159.07, "Phần 1 · Nền tảng", "Định lý tháp"],
+    [214.7, "Phần 1 · Nền tảng", "Đa thức tối tiểu"],
+    [273.87, "Phần 1 · Nền tảng", "Trường phân rã và mở rộng Galois"],
+    [330.47, "Phần 2 · Nhóm Galois", "Nhóm Galois"],
+    [394.53, "Phần 2 · Nhóm Galois", "Ví dụ 1: ℚ(√2)/ℚ và ℚ(∛2)/ℚ"],
+    [448.2, "Phần 2 · Nhóm Galois", "Ví dụ 2: ℚ(√2, √3), nhóm Klein V₄"],
+    [510.0, "Phần 3 · Định lý cơ bản", "Định lý cơ bản của lý thuyết Galois"],
+    [571.73, "Phần 3 · Định lý cơ bản", "Áp dụng cho ℚ(√2, √3)"],
+    [630.8, "Phần 4 · Ví dụ lớn", "Ví dụ 3: nhóm Galois của x³ − 2"],
+    [691.17, "Phần 4 · Ví dụ lớn", "Các phần tử của Gal(x³ − 2) ≅ S₃"],
+    [745.8, "Phần 4 · Ví dụ lớn", "Sơ đồ tương ứng Galois cho x³ − 2"],
+    [809.57, "Phần 4 · Ví dụ lớn", "Ví dụ 4: trường chia đường tròn ℚ(ζₙ)"],
+    [880.97, "Phần 4 · Ví dụ lớn", "Ví dụ 5: trường hữu hạn"],
+    [932.43, "Phần 5 · Phương trình bậc 5", "Giải được bằng căn"],
+    [985.4, "Phần 5 · Phương trình bậc 5", "Bổ đề: khi nào Gal(f) = Sₚ?"],
+    [1028.07, "Phần 6 · Bài tập", "Bài 1: đa thức tối tiểu của √2 + √3"],
+    [1092.4, "Phần 6 · Bài tập", "Bài 2: nhóm Galois của x⁴ − 2"],
+    [1162.43, "Phần 6 · Bài tập", "Bài 3: các trường con của 𝔽₆₄"],
+    [1215.57, "Phần 6 · Bài tập", "Bài 4: x⁵ − 6x + 3 không giải được bằng căn"],
+    [1278.33, "Phần 6 · Bài tập", "Bài 5: trường con bậc 2 của ℚ(ζ₇)"],
+    [1349.87, "Tổng kết", "Quy trình tính nhóm Galois"],
+    [1403.43, "Tổng kết", "Lời chào"]
+  ];
+  const BUILT_TOTAL = 1409.47;
+  let CH = RAW.map(([t, part, name]) => ({ t, part, name }));
+
+  const $ = id => document.getElementById(id);
+  const v = $("v"), player = $("player"), seek = $("seek");
+  const STORE_KEY = "galois-pos";
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const m = Math.floor(s / 60), r = s % 60; return m + ":" + String(r).padStart(2, "0"); };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, val) { try { localStorage.setItem(k, val); } catch (e) {} } };
+
+  // ----- mục lục
+  const chapsEl = $("chaps");
+  function buildChapters() {
+    chapsEl.textContent = "";
+    let lastPart = null;
+    CH.forEach((c, i) => {
+      const part = c.part || "Mở đầu";
+      if (part !== lastPart) { const p = document.createElement("div"); p.className = "part"; p.textContent = part; chapsEl.appendChild(p); lastPart = part; }
+      const b = document.createElement("button"); b.className = "chap"; b.dataset.i = i;
+      const t = document.createElement("span"); t.className = "t"; t.textContent = fmt(c.t);
+      const n = document.createElement("span"); n.className = "name"; n.textContent = c.name;
+      b.append(t, n); b.addEventListener("click", () => { go(c.t + 0.05); play(); });
+      chapsEl.appendChild(b); c.el = b;
+    });
+    const ticks = $("ticks"); ticks.textContent = "";
+    if (v.duration) CH.slice(1).forEach(c => { const d = document.createElement("div"); d.className = "tick"; d.style.left = (c.t / v.duration * 100) + "%"; ticks.appendChild(d); });
+  }
+  buildChapters();
+  const chapAt = t => { let k = 0; for (let i = 0; i < CH.length; i++) if (CH[i].t <= t + 0.2) k = i; return k; };
+  let curIdx = -1;
+  function markChapter() {
+    const k = chapAt(v.currentTime);
+    if (k === curIdx) return; curIdx = k;
+    CH.forEach((c, i) => c.el.classList.toggle("cur", i === k));
+    $("curChap").textContent = "Chương hiện tại: " + CH[k].name;
+    const el = CH[k].el, box = chapsEl;
+    if (box.scrollHeight > box.clientHeight && (el.offsetTop < box.scrollTop || el.offsetTop > box.scrollTop + box.clientHeight - 60)) box.scrollTop = el.offsetTop - 60;
+  }
+
+  // ----- phát / tua
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const toggle = () => v.paused ? play() : v.pause();
+  const go = t => { v.currentTime = Math.min(Math.max(0, t), (v.duration || 1e9) - 0.1); update(); };
+  const skip = d => { go(v.currentTime + d); };
+  function flash(el, text) { if (text) el.textContent = text; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 600); }
+
+  $("play").onclick = toggle; $("bigplay").onclick = toggle;
+  $("back").onclick = () => { skip(-10); flash($("flashL"), "« 10 giây"); };
+  $("fwd").onclick = () => { skip(10); flash($("flashR"), "10 giây »"); };
+  $("prevCh").onclick = () => { const k = chapAt(v.currentTime); go(v.currentTime - CH[k].t > 3 ? CH[k].t : CH[Math.max(0, k - 1)].t); };
+  $("nextCh").onclick = () => { const k = chapAt(v.currentTime); if (k + 1 < CH.length) go(CH[k + 1].t + 0.05); };
+
+  const PLAY = '<path d="M7 4.5v15l13-7.5z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  v.addEventListener("play", () => { $("playIcon").innerHTML = PAUSE; $("bigplay").hidden = true; poke(); });
+  v.addEventListener("pause", () => { $("playIcon").innerHTML = PLAY; $("bigplay").hidden = false; player.classList.remove("idle"); });
+
+  // ----- tốc độ, kể cả chạm giữ để xem nhanh
+  const rateSel = $("rate");
+  let baseRate = parseFloat(store.get("galois-rate")) || 1;
+  if (![...rateSel.options].some(o => parseFloat(o.value) === baseRate)) baseRate = 1;
+  rateSel.value = String(baseRate); v.playbackRate = baseRate;
+  rateSel.onchange = () => { baseRate = parseFloat(rateSel.value); v.playbackRate = baseRate; store.set("galois-rate", baseRate); flash($("flashM"), baseRate + "×"); };
+  let boosting = false;
+  function boost(on) {
+    if (on === boosting) return; boosting = on;
+    $("badge").hidden = !on;
+    v.playbackRate = on ? 2 : baseRate;
+    if (on && v.paused) play();
+  }
+
+  // ----- vùng chạm trên video: chạm = phát/dừng; chạm 2 lần trái/phải = tua 10 giây; giữ = 2×
+  let holdTimer = null, held = false, lastTap = { t: 0, zone: "" }, singleTimer = null;
+  const tz = $("tapzone");
+  tz.addEventListener("pointerdown", e => {
+    if (e.button && e.button !== 0) return;
+    held = false; clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => { held = true; boost(true); }, 350);
+  });
+  const endHold = () => { clearTimeout(holdTimer); if (held) boost(false); };
+  tz.addEventListener("pointerup", e => {
+    const wasHeld = held; endHold(); poke();
+    if (wasHeld) return;
+    const zone = e.target.closest("[data-zone]")?.dataset.zone || "mid";
+    const now = performance.now();
+    if (zone !== "mid" && lastTap.zone === zone && now - lastTap.t < 320) {
+      clearTimeout(singleTimer); lastTap = { t: 0, zone: "" };
+      if (zone === "left") { skip(-10); flash($("flashL"), "« 10 giây"); } else { skip(10); flash($("flashR"), "10 giây »"); }
+      return;
+    }
+    lastTap = { t: now, zone };
+    clearTimeout(singleTimer);
+    singleTimer = setTimeout(toggle, zone === "mid" ? 0 : 300);
+  });
+  tz.addEventListener("pointerleave", endHold);
+  tz.addEventListener("pointercancel", endHold);
+  tz.addEventListener("contextmenu", e => e.preventDefault());
+
+  // ----- thanh tua
+  function update() {
+    const d = v.duration || 0, t = v.currentTime || 0, p = d ? t / d * 100 : 0;
+    $("done").style.width = p + "%"; $("knob").style.left = p + "%";
+    $("time").textContent = fmt(t) + " / " + fmt(d);
+    seek.setAttribute("aria-valuenow", Math.round(p)); seek.setAttribute("aria-valuetext", fmt(t));
+    if (v.buffered.length && d) $("buf").style.width = (v.buffered.end(v.buffered.length - 1) / d * 100) + "%";
+    markChapter();
+  }
+  const posAt = e => { const r = seek.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+  let dragging = false;
+  seek.addEventListener("pointerdown", e => { dragging = true; seek.setPointerCapture(e.pointerId); go(posAt(e) * v.duration); });
+  seek.addEventListener("pointermove", e => {
+    const f = posAt(e), t = f * (v.duration || 0), tip = $("tip");
+    tip.hidden = false; tip.style.left = Math.min(85, Math.max(15, f * 100)) + "%";
+    tip.textContent = fmt(t) + " · " + CH[chapAt(t)].name;
+    if (dragging) go(t);
+  });
+  seek.addEventListener("pointerup", () => { dragging = false; });
+  seek.addEventListener("pointerleave", () => { if (!dragging) $("tip").hidden = true; });
+  seek.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { skip(-5); e.preventDefault(); e.stopPropagation(); }
+    if (e.key === "ArrowRight") { skip(5); e.preventDefault(); e.stopPropagation(); }
+  });
+
+  v.addEventListener("timeupdate", update);
+  v.addEventListener("progress", update);
+  v.addEventListener("loadedmetadata", () => {
+    // Hiệu chỉnh nhẹ mốc chương theo thời lượng thật của file video
+    const k = v.duration / BUILT_TOTAL;
+    if (k > 0.98 && k < 1.02) CH = RAW.map(([t, part, name]) => ({ t: +(t * k).toFixed(2), part, name }));
+    curIdx = -1; buildChapters(); update(); offerResume();
+  });
+
+  // ----- phụ đề
+  const cc = $("cc");
+  function setCC(on) {
+    const tr = v.textTracks[0]; if (tr) tr.mode = on ? "showing" : "hidden";
+    cc.classList.toggle("on", on); cc.setAttribute("aria-pressed", on); store.set("galois-cc", on ? "1" : "0");
+  }
+  fetch("subs.txt").then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+    $("trk").src = URL.createObjectURL(new Blob([txt], { type: "text/vtt" }));
+    setCC(cc.classList.contains("on"));
+  }).catch(() => { cc.hidden = true; });
+  cc.onclick = () => setCC(!cc.classList.contains("on"));
+  setCC(store.get("galois-cc") !== "0");
+
+  // ----- toàn màn hình
+  $("fs").onclick = () => {
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+    if (player.requestFullscreen) player.requestFullscreen().catch(() => { v.webkitEnterFullscreen && v.webkitEnterFullscreen(); });
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  };
+
+  // ----- ẩn thanh điều khiển khi đang xem
+  let idleT;
+  function poke() { player.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => { if (!v.paused && !dragging) player.classList.add("idle"); }, 2800); }
+  player.addEventListener("pointermove", poke);
+
+  // ----- bàn phím
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("select, input, textarea")) return;
+    const k = e.key.toLowerCase();
+    if (k === " " || k === "k") { if (e.target.closest("button") && k === " ") return; toggle(); e.preventDefault(); }
+    else if (k === "arrowleft" || k === "j") { skip(-10); flash($("flashL"), "« 10 giây"); e.preventDefault(); }
+    else if (k === "arrowright" || k === "l") { skip(10); flash($("flashR"), "10 giây »"); e.preventDefault(); }
+    else if (e.key === ">" || e.key === "<") {
+      const opts = [...rateSel.options].map(o => o.value), i = opts.indexOf(rateSel.value);
+      rateSel.value = opts[Math.min(opts.length - 1, Math.max(0, i + (e.key === ">" ? 1 : -1)))]; rateSel.onchange();
+    }
+    else if (k === "c") cc.click();
+    else if (k === "f") $("fs").click();
+    poke();
+  });
+  window.addEventListener("blur", () => boost(false));
+
+  // ----- nhớ vị trí đang xem
+  let lastSave = 0;
+  v.addEventListener("timeupdate", () => { const n = Date.now(); if (n - lastSave > 3000) { lastSave = n; store.set(STORE_KEY, v.currentTime.toFixed(1)); } });
+  function offerResume() {
+    const p = parseFloat(store.get(STORE_KEY));
+    if (p > 20 && p < v.duration - 15 && v.currentTime < 1) {
+      const b = $("resume"); b.hidden = false; b.textContent = "▶ Xem tiếp từ " + fmt(p) + " · " + CH[chapAt(p)].name;
+      b.onclick = () => { go(p); play(); b.hidden = true; };
+    }
+  }
+})();
+</script>

@@ -31,3 +31,10 @@ python3 build.py work/ edge:vi-VN-HoaiMyNeural Ly_thuyet_Galois.mp4
 - `figs.py`: các hình vẽ (sơ đồ Galois, nghiệm trên mặt phẳng phức, đồ thị).
 - `render.py`: vẽ khung hình 1920×1080.
 - `build.py`: tạo giọng đọc, nhạc nền, phụ đề và ghép video bằng ffmpeg.
+
+## Trình phát trên web
+`player/index.html` là trang phát video có nút tua ±10 giây, chọn tốc độ, chạm giữ để xem 2×, phụ đề và mục lục chương. Trang cần file `galois.mp4` (bản 720p nén nhỏ) đặt cùng thư mục, tạo bằng lệnh:
+
+```bash
+ffmpeg -i Ly_thuyet_Galois.mp4 -vf "scale=1280:720,fps=10" -c:v libx264 -tune stillimage -crf 27 -g 200 -c:a aac -b:a 44k -ac 1 -movflags +faststart player/galois.mp4
+```
