@@ -130,7 +130,7 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 <div class="wrap">
   <header>
     <h1>Giả thuyết Riemann</h1>
-    <p>Bài giảng 18 phút · đường tới hạn 1/2, cách kiểm chứng bằng số và 5 bài tập có lời giải</p>
+    <p>Bài giảng hình động 10 phút · vì sao là đường 1/2, và kiểm chứng bằng cách đếm đổi dấu và đếm vòng quấn</p>
   </header>
 
   <div class="layout">
@@ -203,30 +203,20 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 (() => {
   // Thời điểm bắt đầu mỗi chương (giây), lấy từ lúc dựng video.
   const RAW = [
-    [0, "", "Mở đầu bài giảng"],
-    [27.03, "Mở đầu", "Số nguyên tố phân bố thế nào?"],
-    [81.2, "Phần 1 · Hàm zeta", "Hàm zeta của Euler và tích Euler"],
-    [143.7, "Phần 1 · Hàm zeta", "Riemann 1859: s là số phức, thác triển giải tích"],
-    [189.63, "Phần 1 · Hàm zeta", "Phương trình hàm: tấm gương tại Re s = 1/2"],
-    [242.0, "Phần 2 · Không điểm và giả thuyết", "Hai loại không điểm, dải tới hạn"],
-    [308.7, "Phần 2 · Không điểm và giả thuyết", "Phát biểu giả thuyết Riemann"],
-    [360.77, "Phần 2 · Không điểm và giả thuyết", "Công thức hiện: không điểm và số nguyên tố"],
-    [403.73, "Phần 2 · Không điểm và giả thuyết", "RH ⇔ sai số nhỏ nhất có thể"],
-    [445.37, "Phần 3 · Kiểm chứng tại đường 1/2", "Nhìn các không điểm trên dải tới hạn"],
-    [488.37, "Phần 3 · Kiểm chứng tại đường 1/2", "Bước 1: hàm Z(t) của Hardy"],
-    [534.73, "Phần 3 · Kiểm chứng tại đường 1/2", "Bước 2: công thức Riemann–Siegel"],
-    [584.37, "Phần 3 · Kiểm chứng tại đường 1/2", "Bước 3: đếm tất cả không điểm, N(T)"],
-    [634.63, "Phần 3 · Kiểm chứng tại đường 1/2", "Bước 4: phương pháp Turing, điểm Gram"],
-    [690.83, "Phần 3 · Kiểm chứng tại đường 1/2", "Lịch sử kiểm chứng bằng máy tính"],
-    [741.7, "Phần 4 · Bài tập", "Bài 1: ζ(s) ≠ 0 khi Re s > 1"],
-    [792.47, "Phần 4 · Bài tập", "Bài 2: ζ(−1) = −1/12, không điểm tầm thường"],
-    [847.63, "Phần 4 · Bài tập", "Bài 3: tính đối xứng của không điểm"],
-    [903.63, "Phần 4 · Bài tập", "Bài 4: Z(14) < 0 < Z(15)"],
-    [977.17, "Phần 4 · Bài tập", "Bài 5: 29 không điểm đầu nằm trên đường 1/2"],
-    [1034.47, "Tổng kết", "Tổng kết"],
-    [1085.7, "Tổng kết", "Lời chào"]
+    [0.0, "Mở đầu", "Số nguyên tố: lộn xộn hay có quy luật?"],
+    [54.88, "Phần 1 · Số nguyên tố", "Euclid: vì sao số nguyên tố là vô hạn"],
+    [116.21, "Phần 1 · Số nguyên tố", "Gauss: mật độ 1/ln x"],
+    [153.58, "Phần 1 · Số nguyên tố", "Euler: số nguyên tố giấu trong hàm zeta"],
+    [227.83, "Phần 2 · Các điểm không", "Đường cong ζ đi qua điểm gốc"],
+    [285.21, "Phần 2 · Các điểm không", "Bản nhạc: mỗi điểm không là một con sóng"],
+    [338.58, "Phần 3 · Vì sao là ½", "Vì sao là ½: đồng xu công bằng"],
+    [394.25, "Phần 3 · Vì sao là ½", "Tấm gương tại đường ½"],
+    [424.75, "Phần 4 · Kiểm chứng", "Kiểm tra 1: đếm số lần đổi dấu của Z(t)"],
+    [470.79, "Phần 4 · Kiểm chứng", "Kiểm tra 2: đếm tất cả bằng số vòng quấn"],
+    [538.46, "Tổng kết", "Kỷ lục kiểm chứng"],
+    [566.0, "Tổng kết", "Ứng dụng và tổng kết"]
   ];
-  const BUILT_TOTAL = 1091.73;
+  const BUILT_TOTAL = 606.83;
   let CH = RAW.map(([t, part, name]) => ({ t, part, name }));
 
   const $ = id => document.getElementById(id);

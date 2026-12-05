@@ -222,14 +222,14 @@ def _(fig, c):
         cols = {2: YEL, 3: BLUE}
         for i, p in enumerate([2, 2, 3]):
             ai = c.p(0, 0.4, delay=7.5 + 0.4 * i) * A
-            card(ax, 9.5 + i * 1.3, 7.1, 1.1, 0.9, ec=cols[p], fc="#1b2c45", alpha=ai, lw=2.5)
-            text(ax, 10.05 + i * 1.3, 7.55, str(p), 30, cols[p], ai, weight="bold")
-        text(ax, 7.6, 7.55, "12  =", 36, FG, c.p(0, 0.5, delay=7.0) * A)
+            card(ax, 8.5 + i * 1.3, 6.5, 1.1, 0.9, ec=cols[p], fc="#1b2c45", alpha=ai, lw=2.5)
+            text(ax, 9.05 + i * 1.3, 6.95, str(p), 30, cols[p], ai, weight="bold")
+        text(ax, 6.8, 6.95, "12  =", 36, FG, c.p(0, 0.5, delay=7.0) * A)
         # tích Euler
         a1 = c.p(1, 0.6) * A
         y = 5.0
-        brs = [(2, ["1", "½", "¼", "⅛", "…"]), (3, ["1", "⅓", "1/9", "…"]), (5, ["1", "1/5", "…"])]
-        x = 0.8
+        brs = [(2, ["1", "½", "¼", "⅛", "…"]), (3, ["1", "⅓", "⅑", "…"]), (5, ["1", "⅕", "…"])]
+        x = 0.5
         pick = {2: 2, 3: 1, 5: 0}
         sel = c.p(1, 0.6, delay=10.0)
         for p, items in brs:
@@ -240,10 +240,10 @@ def _(fig, c):
                 if hl > 0:
                     card(ax, x - 0.05, y - 0.45, 0.25 + 0.3 * len(it), 0.9, ec=YEL, fc="#3a2f12", alpha=a1 * hl, lw=2.5)
                 text(ax, x + 0.1 + 0.15 * len(it), y, it, 30, YEL if hl > 0.5 else FG, a1, weight="bold" if hl > 0.5 else "normal")
-                x += 0.35 + 0.3 * len(it)
+                x += 0.4 + 0.3 * len(it)
                 if k < len(items) - 1:
-                    text(ax, x - 0.03, y, "+", 26, DIM, a1)
-                    x += 0.3
+                    text(ax, x + 0.05, y, "+", 26, DIM, a1)
+                    x += 0.4
             text(ax, x, y, ")", 54, DIM, a1)
             x += 0.55
         text(ax, x + 0.2, y, "· · ·", 30, DIM, a1)
@@ -311,14 +311,17 @@ def _(fig, c):
     m = max(2, int(np.searchsorted(ts, tnow)))
     sig_hl = c.p(3, 0.8)
     # bên phải: mặt phẳng ζ
-    pcx, pcy, ps = 11.0, 4.3, 1.6
+    pcx, pcy, ps = 10.0, 4.2, 1.45
     arrow(ax, (pcx - 2.4 * ps, pcy), (pcx + 2.6 * ps, pcy), DIM, a, lw=2, ms=16)
     arrow(ax, (pcx, pcy - 2.2 * ps), (pcx, pcy + 2.2 * ps), DIM, a, lw=2, ms=16)
     text(ax, pcx + 2.6 * ps, pcy - 0.4, "Re ζ", 20, DIM, a)
     text(ax, pcx + 0.15, pcy + 2.2 * ps + 0.1, "Im ζ", 20, DIM, a, ha="left")
     dot(ax, pcx, pcy, 0.13, RED, a, z=6)
     cv = D["c50"][:m]
-    clip = lambda z: np.clip(z.real, -2.3, 2.5) + 1j * np.clip(z.imag, -2.1, 2.1)  # noqa: E731
+    def clip(z):  # nén bán kính lớn (giữ nguyên hướng và điểm gốc) để đường cong vừa khung
+        r = np.abs(z)
+        f = np.where(r < 1.4, r, 1.4 + 0.55 * np.log1p(r - 1.4))
+        return np.where(r > 0, z / np.maximum(r, 1e-12) * f, z)
     zz = clip(cv)
     ax.plot(pcx + ps * zz.real, pcy + ps * zz.imag, color=YEL, lw=2.5, alpha=a * (1 - 0.6 * sig_hl))
     if m > 2:
@@ -336,8 +339,8 @@ def _(fig, c):
                 ax.add_patch(__import__("matplotlib").patches.Circle((pcx, pcy), 0.2 + 0.7 * (1 - flash), fc="none", ec=RED,
                                                                      lw=3, alpha=flash, zorder=8))
     nz = int(np.sum(ZEROS <= tnow))
-    text(ax, 14.7, 7.6, f"t = {tnow:5.1f}", 28, YEL, a * (1 - sig_hl))
-    text(ax, 14.7, 6.9, f"{nz} điểm không", 26, RED, a * (1 - sig_hl) * (nz > 0))
+    text(ax, 14.4, 7.6, f"t = {tnow:5.1f}", 28, YEL, a * (1 - sig_hl))
+    text(ax, 14.4, 6.9, f"{nz} điểm không", 26, RED, a * (1 - sig_hl) * (nz > 0))
     # σ = 0.75
     if sig_hl > 0:
         k = c.lin(3, 6.0, delay=3.0)
@@ -390,10 +393,11 @@ def _(fig, c):
     if c.on(2):
         k = max(0, min(99, n - 1 if fr < 0.05 and n > 0 else n))
         a2 = c.p(2, 0.6)
-        ax2 = graph(fig, (0.06, 0.07, 0.9, 0.2), (0, 50), (-6, 6), a2, None, None, grid=False)
+        lim = 1.15 * np.abs(terms[k]).max()
+        ax2 = graph(fig, (0.06, 0.07, 0.9, 0.2), (0, 50), (-lim, lim * 1.3), a2, None, None, grid=False)
         ax2.set_yticks([])
         ax2.plot(xs, terms[k], color=ORA, lw=2.5, alpha=a2)
-        ax2.text(0.6, 4.2, f"sóng số {k+1}:  điểm không ½ + {ZEROS[k]:.2f} i", fontsize=18, color=ORA, alpha=a2)
+        ax2.text(0.6, lim * 1.05, f"sóng số {k+1}:  điểm không ½ + {ZEROS[k]:.2f} i", fontsize=18, color=ORA, alpha=a2)
 
 
 # =====================================================================================  7. VÌ SAO LÀ ½: ĐỒNG XU CÔNG BẰNG
@@ -468,7 +472,7 @@ def _(fig, c):
 def _(fig, c):
     header(fig, "Hàm zeta có một tấm gương ở σ = ½", "Phần 3 · Vì sao là ½")
     ax = stage(fig)
-    cx, w, y0, h = 8.0, 5.0, 0.8, 7.0
+    cx, w, y0, h = 8.0, 5.0, 1.0, 6.3
     x0 = cx - w / 2
     a = c.p(0, 0.6)
     ax.add_patch(Rectangle((x0, y0), w, h, fc="#15304d", ec="none", alpha=0.7 * a))
@@ -579,7 +583,7 @@ def _(fig, c):
     ax = stage(fig)
     path, val = D["rect_path"], D["rect_val"]
     # bên trái: hình chữ nhật trong mặt phẳng s
-    sx0, sy0, ssx, ssy = 1.0, 0.9, 1.25, 0.165   # σ∈[-1,2] → x; t∈[0,42] → y
+    sx0, sy0, ssx, ssy = 1.0, 0.9, 1.25, 0.152   # σ∈[-1,2] → x; t∈[0,42] → y
     def S(z):
         return sx0 + (z.real + 1) * ssx, sy0 + z.imag * ssy
     a = c.p(0, 0.6)
@@ -599,7 +603,7 @@ def _(fig, c):
         ax.plot([p[0] for p in P], [p[1] for p in P], color=GRN, lw=3.5, alpha=ap)
         dot(ax, *S(path[m - 1]), 0.14, GRN, ap, z=8)
     # bên phải: ảnh ζ, thu nhỏ bán kính theo log để vẽ được
-    cx, cy, R = 10.6, 4.3, 0.9
+    cx, cy, R = 10.6, 4.1, 0.78
     arrow(ax, (cx - 3.6, cy), (cx + 3.6, cy), DIM, a, lw=2, ms=16)
     arrow(ax, (cx, cy - 3.4), (cx, cy + 3.4), DIM, a, lw=2, ms=16)
     dot(ax, cx, cy, 0.17, RED, a, z=8)
@@ -613,9 +617,9 @@ def _(fig, c):
         dot(ax, X[-1], Y[-1], 0.14, BLUE, ap, z=8)
         ax.plot([cx, X[-1]], [cy, Y[-1]], color=YEL, lw=2, alpha=0.6 * ap)
         turns = (np.unwrap(ang)[-1] - ang[0]) / (2 * np.pi)
-        text(ax, 14.9, 7.6, f"{turns:4.1f} vòng", 34, YEL, ap, weight="bold")
-    text(ax, 3.0, 8.15, "mặt phẳng s", 22, DIM, a)
-    text(ax, cx, 8.15, "giá trị ζ(s)", 22, DIM, a)
+        text(ax, 14.6, 7.3, f"{turns:4.1f} vòng", 34, YEL, ap, weight="bold")
+    text(ax, 2.9, 7.75, "mặt phẳng s", 22, DIM, a)
+    text(ax, cx - 2.2, 7.75, "giá trị ζ(s)", 22, DIM, a)
     if c.on(2):
         a2 = c.p(2, 0.6)
         card(ax, 7.4, 0.15, 8.4, 1.25, ec=YEL, alpha=a2)
@@ -646,7 +650,7 @@ def _(fig, c):
         yy = 7.0 - i * 1.15
         text(ax, 1.0, yy, y, 28, YEL, ai, ha="left")
         text(ax, 2.6, yy, who, 24, FG, ai, ha="left")
-        L = 1.0 + 7.4 * math.log10(n) / 13
+        L = 0.8 + 6.0 * math.log10(n) / 13
         ax.add_patch(Rectangle((7.0, yy - 0.3), L * ease(c.lin(0, 1.2, delay=0.8 + 2.2 * i)), 0.6, fc=BLUE, alpha=0.8 * ai))
         text(ax, 7.2 + L + 0.1, yy, lab, 24, BLUE, ai, ha="left")
     text(ax, 11.0, 1.2, "(trục độ dài theo thang lô-ga-rít)", 18, DIM, c.p(0, 0.5, delay=10))

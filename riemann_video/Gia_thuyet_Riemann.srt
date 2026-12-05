@@ -1,1192 +1,656 @@
 1
-00:00:01,149 --> 00:00:02,260
-Xin chào các bạn.
+00:00:00,900 --> 00:00:03,988
+Hai, ba, năm, bảy, mười một, mười ba.
 
 2
-00:00:02,260 --> 00:00:08,008
-Trong video này, chúng ta sẽ tìm hiểu bài toán nổi tiếng nhất của toán học còn chưa được
+00:00:03,988 --> 00:00:08,828
+Số nguyên tố là những số chỉ chia hết cho một và chính nó.
 
 3
-00:00:08,008 --> 00:00:08,335
-giải:
+00:00:08,828 --> 00:00:12,917
+Chúng là những viên gạch tạo nên mọi số tự nhiên.
 
 4
-00:00:08,335 --> 00:00:09,576
-giả thuyết Riemann.
+00:00:13,667 --> 00:00:15,825
+Nhưng chúng xuất hiện thật lộn xộn:
 
 5
-00:00:09,576 --> 00:00:14,606
-Ta sẽ xem hàm ζ là gì, vì sao các không điểm của nó lại gắn với số nguyên tố,
+00:00:15,825 --> 00:00:19,834
+có lúc sát nhau như mười một và mười ba, có lúc cách nhau rất xa.
 
 6
-00:00:14,606 --> 00:00:16,762
-đường tới hạn một phần hai là gì,
+00:00:19,834 --> 00:00:23,225
+Không có công thức nào cho biết số nguyên tố tiếp theo.
 
 7
-00:00:16,762 --> 00:00:21,596
-và đặc biệt là người ta kiểm tra giả thuyết này trên máy tính như thế nào.
+00:00:23,975 --> 00:00:30,118
+Năm 1859, Riemann phát hiện ra rằng sự lộn xộn ấy bị điều khiển bởi các điểm không của
 
 8
-00:00:21,596 --> 00:00:24,731
-Cuối video có năm bài tập với lời giải chi tiết.
+00:00:30,118 --> 00:00:30,903
+một hàm số.
 
 9
-00:00:28,183 --> 00:00:32,417
-Các số nguyên tố trông có vẻ xuất hiện rất ngẫu nhiên.
+00:00:30,903 --> 00:00:31,761
+Và ông đoán:
 
 10
-00:00:32,417 --> 00:00:36,572
-Gọi pi của x là số các số nguyên tố không vượt quá x.
+00:00:31,761 --> 00:00:36,832
+tất cả những điểm đó nằm trên đúng một đường thẳng, đường một phần hai.
 
 11
-00:00:36,572 --> 00:00:42,060
-Ví dụ, pi của mười bằng bốn, vì có bốn số nguyên tố hai, ba, năm, bảy.
+00:00:36,832 --> 00:00:40,474
+Hơn một trăm sáu mươi năm, chưa ai chứng minh được.
 
 12
-00:00:42,060 --> 00:00:44,726
-Pi của một trăm bằng hai mươi lăm.
+00:00:40,474 --> 00:00:43,617
+Đó là giả thuyết Riemann, bài toán triệu đô.
 
 13
-00:00:46,083 --> 00:00:47,478
-Khi còn là thiếu niên,
+00:00:44,367 --> 00:00:46,216
+Video này sẽ cho bạn nhìn thấy:
 
 14
-00:00:47,478 --> 00:00:51,726
-Gauss đã đoán rằng pi của x xấp xỉ x chia lô ga rít tự nhiên của x,
+00:00:46,216 --> 00:00:50,628
+vì sao các điểm không điều khiển số nguyên tố, vì sao lại là một phần hai,
 
 15
-00:00:51,726 --> 00:00:55,022
-và tốt hơn nữa là hàm tích phân lô ga rít, Li của x.
+00:00:50,628 --> 00:00:52,894
+và người ta kiểm tra nó bằng cách nào.
 
 16
-00:00:55,022 --> 00:00:59,587
-Trên hình, đường bậc thang màu vàng là pi của x, đường xanh là Li của x:
+00:00:55,775 --> 00:00:58,318
+Trước hết, có bao nhiêu số nguyên tố?
 
 17
-00:00:59,587 --> 00:01:01,172
-chúng gần như trùng nhau.
+00:00:58,318 --> 00:01:02,510
+Hơn hai nghìn năm trước, Euclid trả lời bằng một mẹo rất đẹp.
 
 18
-00:01:01,172 --> 00:01:05,103
-Điều này được chứng minh năm một nghìn tám trăm chín mươi sáu,
+00:01:03,260 --> 00:01:08,409
+Giả sử chỉ có hữu hạn số nguyên tố, chẳng hạn hai, ba, năm, bảy.
 
 19
-00:01:05,103 --> 00:01:06,878
-gọi là định lý số nguyên tố.
+00:01:08,409 --> 00:01:10,742
+Nhân tất cả lại rồi cộng một:
 
 20
-00:01:08,216 --> 00:01:10,277
-Nhưng câu hỏi quan trọng hơn là:
+00:01:10,742 --> 00:01:12,190
+hai trăm mười một.
 
 21
-00:01:10,277 --> 00:01:13,176
-sai số giữa pi của x và Li của x lớn đến đâu?
+00:01:12,940 --> 00:01:16,848
+Chia hai trăm mười một cho hai, cho ba, cho năm, cho bảy:
 
 22
-00:01:13,176 --> 00:01:18,715
-Riemann đã phát hiện rằng câu trả lời được điều khiển hoàn toàn bởi các không điểm của
+00:01:16,848 --> 00:01:18,220
+lần nào cũng dư một.
 
 23
-00:01:18,715 --> 00:01:20,003
-một hàm số đặc biệt:
+00:01:18,220 --> 00:01:21,991
+Nó không chia hết cho số nguyên tố nào trong danh sách.
 
 24
-00:01:20,003 --> 00:01:20,389
-hàm ζ.
+00:01:23,241 --> 00:01:27,405
+Nhưng mọi số lớn hơn một đều có ít nhất một ước nguyên tố.
 
 25
-00:01:22,349 --> 00:01:28,529
-Hàm ζ được định nghĩa là tổng của một chia n mũ s, với n chạy từ một đến vô cùng.
+00:01:27,405 --> 00:01:31,498
+Ước đó phải là một số nguyên tố mới, nằm ngoài danh sách.
 
 26
-00:01:28,529 --> 00:01:32,115
-Với s là số thực lớn hơn một, chuỗi này hội tụ.
+00:01:31,498 --> 00:01:33,580
+Vậy danh sách nào cũng thiếu:
 
 27
-00:01:32,115 --> 00:01:36,616
-Với s bằng một, ta được chuỗi điều hòa, phân kỳ ra vô cùng.
+00:01:33,580 --> 00:01:35,232
+số nguyên tố là vô hạn.
 
 28
-00:01:37,949 --> 00:01:40,156
-Năm một nghìn bảy trăm ba mươi tư,
+00:01:35,982 --> 00:01:38,121
+Một lưu ý nhỏ mà nhiều người nhầm:
 
 29
-00:01:40,156 --> 00:01:44,440
-Euler gây chấn động khi tính được ζ của hai bằng pi bình chia sáu.
+00:01:38,121 --> 00:01:40,891
+số mới này không nhất thiết là số nguyên tố.
 
 30
-00:01:44,440 --> 00:01:46,517
-Đây là bài toán Basel nổi tiếng.
+00:01:40,891 --> 00:01:45,988
+Nhân sáu số nguyên tố đầu rồi cộng một được ba mươi nghìn không trăm ba mươi mốt,
 
 31
-00:01:47,883 --> 00:01:51,586
-Phát hiện quan trọng nhất của Euler là tích Euler:
+00:01:45,988 --> 00:01:48,569
+bằng năm mươi chín nhân năm trăm lẻ chín.
 
 32
-00:01:51,586 --> 00:01:57,807
-ζ của s bằng tích, lấy trên mọi số nguyên tố p, của một chia cho một trừ p mũ trừ s.
+00:01:48,569 --> 00:01:52,974
+Nhưng năm mươi chín và năm trăm lẻ chín đều là những số nguyên tố mới.
 
 33
-00:01:57,807 --> 00:01:58,251
-Lý do:
+00:01:52,974 --> 00:01:54,421
+Lập luận vẫn đứng vững.
 
 34
-00:01:58,251 --> 00:02:04,768
-mỗi thừa số là một cấp số nhân, bằng một cộng p mũ trừ s cộng p mũ trừ hai s, và cứ thế.
+00:01:57,108 --> 00:01:59,652
+Vậy số nguyên tố thưa dần như thế nào?
 
 35
-00:02:04,768 --> 00:02:09,063
-Nhân tất cả lại, mỗi số tự nhiên n xuất hiện đúng một lần,
+00:01:59,652 --> 00:02:04,604
+Đếm xem có bao nhiêu số nguyên tố không vượt quá x, ta được một cầu thang,
 
 36
-00:02:09,063 --> 00:02:12,692
-nhờ định lý phân tích thừa số nguyên tố duy nhất.
+00:02:04,604 --> 00:02:05,675
+gọi là pi của x.
 
 37
-00:02:12,692 --> 00:02:15,803
-Đây là cây cầu nối hàm ζ với số nguyên tố.
+00:02:06,425 --> 00:02:08,958
+Cậu bé Gauss mười lăm tuổi nhận ra:
 
 38
-00:02:15,803 --> 00:02:16,617
-Hệ quả nhỏ:
+00:02:08,958 --> 00:02:14,313
+quanh số x, cứ khoảng 'logarit tự nhiên của x' số thì có một số nguyên tố.
 
 39
-00:02:16,617 --> 00:02:22,912
-vì ζ của một phân kỳ, nên tích phải có vô hạn thừa số, tức là có vô hạn số nguyên tố.
+00:02:14,313 --> 00:02:16,774
+Quanh một nghìn, cứ bảy số có một.
 
 40
-00:02:24,849 --> 00:02:30,460
-Năm một nghìn tám trăm năm mươi chín, trong bài báo duy nhất về lý thuyết số của mình,
+00:02:16,774 --> 00:02:19,596
+Quanh một triệu, cứ mười bốn số có một.
 
 41
-00:02:30,460 --> 00:02:32,482
-Riemann có một bước đi táo bạo:
+00:02:20,346 --> 00:02:25,977
+Cộng dồn mật độ ấy, ta được một đường cong trơn, ôm sát cầu thang đến kinh ngạc.
 
 42
-00:02:32,482 --> 00:02:34,831
-cho s là số phức, s bằng σ cộng i t.
+00:02:25,977 --> 00:02:27,314
+Câu hỏi thật sự là:
 
 43
-00:02:34,831 --> 00:02:38,223
-Vì giá trị tuyệt đối của n mũ trừ s bằng n mũ trừ σ,
+00:02:27,314 --> 00:02:30,199
+cầu thang lệch khỏi đường cong bao nhiêu?
 
 44
-00:02:38,223 --> 00:02:43,247
-chuỗi hội tụ trên cả nửa mặt phẳng σ lớn hơn một, vùng màu xanh lá trên hình.
+00:02:30,199 --> 00:02:32,100
+Đó là chỗ Riemann bước vào.
 
 45
-00:02:44,583 --> 00:02:47,045
-Bước then chốt là thác triển giải tích:
+00:02:34,483 --> 00:02:36,494
+Cây cầu đầu tiên là của Euler.
 
 46
-00:02:47,045 --> 00:02:52,662
-hàm ζ có thể mở rộng một cách duy nhất thành một hàm chỉnh hình trên toàn mặt phẳng phức,
+00:02:36,494 --> 00:02:40,783
+Mỗi số tự nhiên ghép được duy nhất một cách từ các số nguyên tố,
 
 47
-00:02:52,662 --> 00:02:54,872
-chỉ trừ một cực đơn tại s bằng một.
+00:02:40,783 --> 00:02:44,737
+giống như mỗi mô hình Lego ghép từ những viên gạch cố định.
 
 48
-00:02:54,872 --> 00:03:00,363
-Ví dụ, với σ dương, ta dùng chuỗi đan dấu một trừ một phần hai mũ s cộng một phần ba mũ
+00:02:44,737 --> 00:02:47,083
+Mười hai bằng hai nhân hai nhân ba.
 
 49
-00:03:00,363 --> 00:03:04,088
-s, chuỗi này hội tụ, rồi chia cho một trừ hai mũ một trừ s.
+00:02:47,833 --> 00:02:49,205
+Euler viết ra tích này:
 
 50
-00:03:04,088 --> 00:03:08,822
-Từ đây trở đi, khi nói ζ của s, ta luôn hiểu là hàm đã được thác triển này.
+00:02:49,205 --> 00:02:52,069
+một cộng một phần hai cộng một phần bốn cộng...,
 
 51
-00:03:10,783 --> 00:03:13,200
-Riemann chứng minh phương trình hàm:
+00:02:52,069 --> 00:02:57,201
+nhân với một cộng một phần ba cộng một phần chín cộng..., cứ thế cho mọi số nguyên tố.
 
 52
-00:03:13,200 --> 00:03:17,967
-ζ của s bằng hai mũ s nhân pi mũ s trừ một, nhân sin của pi s chia hai,
+00:02:57,201 --> 00:02:58,036
+Khai triển ra:
 
 53
-00:03:17,967 --> 00:03:21,391
-nhân hàm Gamma của một trừ s, nhân ζ của một trừ s.
+00:02:58,036 --> 00:03:01,795
+lấy một phần bốn từ ngoặc của hai, một phần ba từ ngoặc của ba,
 
 54
-00:03:21,391 --> 00:03:25,756
-Phương trình này liên hệ giá trị tại s với giá trị tại một trừ s.
+00:03:01,795 --> 00:03:05,076
+và số một từ mọi ngoặc khác, ta được một phần mười hai.
 
 55
-00:03:27,116 --> 00:03:33,183
-Đẹp hơn, nếu đặt ξ của s bằng một phần hai s nhân s trừ một, nhân pi mũ trừ s chia hai,
+00:03:05,826 --> 00:03:11,163
+Vì mỗi số ghép được đúng một cách, mỗi phân số một phần n xuất hiện đúng một lần.
 
 56
-00:03:33,183 --> 00:03:37,437
-nhân Gamma của s chia hai, nhân ζ của s, thì ξ là hàm nguyên,
+00:03:11,163 --> 00:03:14,852
+Tổng của mọi một phần n bằng tích trên các số nguyên tố.
 
 57
-00:03:37,437 --> 00:03:39,669
-và ξ của s bằng ξ của một trừ s.
+00:03:15,602 --> 00:03:19,222
+Mà tổng một cộng một phần hai cộng một phần ba cộng ...
 
 58
-00:03:41,016 --> 00:03:45,742
-Phép biến s thành một trừ s chính là phép đối xứng qua điểm một phần hai.
+00:03:19,222 --> 00:03:19,946
+lớn vô hạn:
 
 59
-00:03:45,742 --> 00:03:50,079
-Kết hợp với việc ζ của liên hợp s bằng liên hợp của ζ s, ta suy ra:
+00:03:19,946 --> 00:03:25,013
+một phần ba với một phần tư đã hơn một nửa, bốn số tiếp theo lại hơn một nửa,
 
 60
-00:03:50,079 --> 00:03:55,711
-tập không điểm đối xứng qua đường thẳng σ bằng một phần hai, và đối xứng qua trục thực.
+00:03:25,013 --> 00:03:25,737
+cứ thế mãi.
 
 61
-00:03:55,711 --> 00:03:59,465
-Đường thẳng một phần hai này chính là tấm gương của hàm ζ:
+00:03:25,737 --> 00:03:29,619
+Nếu chỉ có hữu hạn số nguyên tố, vế phải là một số hữu hạn.
 
 62
-00:03:59,465 --> 00:04:01,213
-ta gọi nó là đường tới hạn.
+00:03:29,619 --> 00:03:31,396
+Vậy số nguyên tố là vô hạn:
 
 63
-00:04:03,150 --> 00:04:05,291
-Hàm ζ có hai loại không điểm.
+00:03:31,396 --> 00:03:36,923
+một chứng minh thứ hai, và nó cho thấy số nguyên tố được cất giấu bên trong hàm này.
 
 64
-00:04:05,291 --> 00:04:11,569
-Loại thứ nhất là các không điểm tầm thường, tại trừ hai, trừ bốn, trừ sáu, và cứ thế.
+00:03:38,173 --> 00:03:42,159
+Thay một phần n bằng một phần n mũ s, ta được hàm zeta:
 
 65
-00:04:11,569 --> 00:04:16,739
-Chúng sinh ra từ thừa số sin của pi s chia hai trong phương trình hàm.
+00:03:42,159 --> 00:03:42,956
+zeta của s.
 
 66
-00:04:18,083 --> 00:04:23,041
-Loại thứ hai là các không điểm không tầm thường, ký hiệu ρ bằng β cộng i γ.
+00:03:42,956 --> 00:03:46,869
+Riemann cho s là số phức, và đó là nơi mọi bí mật nằm.
 
 67
-00:04:23,041 --> 00:04:27,736
-Ở vùng σ lớn hơn một không có không điểm nào, vì tích Euler khác không.
+00:03:48,733 --> 00:03:50,193
+Số phức s có hai tọa độ:
 
 68
-00:04:27,736 --> 00:04:30,116
-Trên đường σ bằng một cũng không có,
+00:03:50,193 --> 00:03:51,958
+phần thực sigma và phần ảo t.
 
 69
-00:04:30,116 --> 00:04:36,000
-đây là kết quả của Hadamard và de la Vallée Poussin năm một nghìn tám trăm chín mươi sáu,
+00:03:51,958 --> 00:03:55,790
+Hãy đi dọc đường thẳng sigma bằng một phần hai, cho t tăng dần,
 
 70
-00:04:36,000 --> 00:04:38,843
-và nó tương đương với định lý số nguyên tố.
+00:03:55,790 --> 00:03:59,014
+và vẽ giá trị zeta tương ứng trên mặt phẳng bên phải.
 
 71
-00:04:38,843 --> 00:04:43,273
-Nhờ phương trình hàm, phía σ nhỏ hơn hoặc bằng không cũng không có,
+00:03:59,764 --> 00:04:02,740
+Đường cong cuộn thành những vòng lớn.
 
 72
-00:04:43,273 --> 00:04:45,256
-trừ các không điểm tầm thường.
+00:04:02,740 --> 00:04:03,705
+Và nhìn kìa:
 
 73
-00:04:45,256 --> 00:04:50,677
-Vậy mọi không điểm không tầm thường đều nằm trong dải tới hạn, σ từ không đến một,
+00:04:03,705 --> 00:04:05,635
+nó đi qua đúng điểm gốc!
 
 74
-00:04:50,677 --> 00:04:52,198
-phần tô xanh trên hình.
+00:04:05,635 --> 00:04:09,013
+Lần đầu tiên ở t khoảng mười bốn phẩy một.
 
 75
-00:04:53,550 --> 00:04:56,891
-Và do tính đối xứng, các không điểm đi theo bộ bốn:
+00:04:09,013 --> 00:04:11,748
+Đó là một điểm không của hàm zeta.
 
 76
-00:04:56,891 --> 00:05:00,560
-ρ, liên hợp của ρ, một trừ ρ, và một trừ liên hợp của ρ.
+00:04:12,798 --> 00:04:17,683
+Rồi hai mươi mốt, hai mươi lăm, ba mươi phẩy bốn, ba mươi hai phẩy chín,
 
 77
-00:05:00,560 --> 00:05:03,967
-Nếu một không điểm nằm lệch khỏi đường một phần hai,
+00:04:17,683 --> 00:04:19,922
+ba mươi bảy phẩy sáu, bốn mươi...
 
 78
-00:05:03,967 --> 00:05:07,898
-thì sẽ có một không điểm nữa đối xứng với nó ở phía bên kia.
+00:04:19,922 --> 00:04:25,553
+Mỗi lần đường cong chạm gốc, ta có một điểm không, và đánh dấu nó lên dải bên trái.
 
 79
-00:05:09,849 --> 00:05:11,682
-Và đây là giả thuyết Riemann:
+00:04:28,303 --> 00:04:31,977
+Còn nếu đi dọc đường sigma bằng không phẩy bảy lăm thì sao?
 
 80
-00:05:11,682 --> 00:05:16,044
-mọi không điểm không tầm thường của hàm ζ đều nằm trên đường tới hạn,
+00:04:31,977 --> 00:04:36,648
+Đường cong vòng qua vòng lại, có lúc rất sát gốc, nhưng không bao giờ chạm.
 
 81
-00:05:16,044 --> 00:05:17,814
-phần thực bằng một phần hai.
+00:04:36,648 --> 00:04:38,080
+Giả thuyết Riemann nói:
 
 82
-00:05:17,814 --> 00:05:22,744
-Trên hình, năm cặp không điểm đầu tiên, màu vàng, đều nằm đúng trên đường này.
+00:04:38,080 --> 00:04:43,249
+mọi điểm không như vậy đều nằm trên đường một phần hai, không lệch đi một chút nào.
 
 83
-00:05:24,083 --> 00:05:28,567
-Không điểm đầu tiên là một phần hai cộng mười bốn phẩy một ba bốn bảy i,
+00:04:46,108 --> 00:04:48,548
+Vì sao các điểm không lại quan trọng?
 
 84
-00:05:28,567 --> 00:05:32,614
-rồi đến hai mươi mốt phẩy không hai, hai mươi lăm phẩy không một.
+00:04:48,548 --> 00:04:53,823
+Riemann tìm ra một công thức chính xác cho số nguyên tố, giống như một bản nhạc.
 
 85
-00:05:32,614 --> 00:05:37,970
-Năm một nghìn chín trăm, Hilbert đưa nó vào danh sách hai mươi ba bài toán của thế kỷ.
+00:04:53,823 --> 00:04:56,065
+Ta dùng một cầu thang có trọng số:
 
 86
-00:05:37,970 --> 00:05:41,146
-Năm hai nghìn, viện Clay treo giải một triệu đô la.
+00:04:56,065 --> 00:04:59,494
+mỗi khi gặp một số nguyên tố p, hay lũy thừa của nó,
 
 87
-00:05:41,146 --> 00:05:42,889
-Những gì đã chứng minh được:
+00:04:59,494 --> 00:05:01,934
+cầu thang bước lên một bậc cao log p.
 
 88
-00:05:42,889 --> 00:05:47,996
-Hardy năm một nghìn chín trăm mười bốn chỉ ra có vô hạn không điểm nằm trên đường.
+00:05:02,684 --> 00:05:03,254
+Đoán thô:
 
 89
-00:05:47,996 --> 00:05:53,538
-Selberg chứng minh một tỉ lệ dương nằm trên đường, Levinson nâng lên ít nhất một phần ba,
+00:05:03,254 --> 00:05:06,043
+cầu thang này gần bằng đường thẳng y bằng x.
 
 90
-00:05:53,538 --> 00:05:57,648
-Conrey lên hai phần năm, và gần đây là hơn bốn mươi mốt phần trăm.
+00:05:06,043 --> 00:05:07,247
+Đó là nốt nhạc nền.
 
 91
-00:05:57,648 --> 00:05:59,952
-Nhưng chưa ai chứng minh được tất cả.
+00:05:07,997 --> 00:05:10,583
+Mỗi điểm không đóng góp một con sóng.
 
 92
-00:06:01,916 --> 00:06:05,269
-Vì sao vị trí không điểm lại quan trọng đến thế?
+00:05:10,583 --> 00:05:12,889
+Phần ảo của điểm không là tần số:
 
 93
-00:06:05,269 --> 00:06:11,065
-Xét hàm ψ của x, tổng lô ga rít của p trên mọi lũy thừa nguyên tố không vượt quá x.
+00:05:12,889 --> 00:05:15,334
+điểm không càng cao, sóng càng dày.
 
 94
-00:06:11,065 --> 00:06:15,256
-Đây là cách đếm số nguyên tố có trọng số, tiện hơn pi của x.
+00:05:15,334 --> 00:05:17,221
+Cộng con sóng đầu tiên vào:
 
 95
-00:06:15,256 --> 00:06:18,888
-Công thức hiện của Riemann và von Mangoldt nói rằng:
+00:05:17,221 --> 00:05:19,946
+đường thẳng bắt đầu uốn theo cầu thang.
 
 96
-00:06:18,888 --> 00:06:24,894
-ψ của x bằng x, trừ tổng trên mọi không điểm ρ của x mũ ρ chia ρ, trừ hai số hạng nhỏ.
+00:05:21,196 --> 00:05:25,724
+Thêm vài con sóng nữa, rồi mười, rồi năm mươi, rồi một trăm.
 
 97
-00:06:26,250 --> 00:06:30,037
-Trên hình, đường bậc thang màu vàng là ψ của x thật.
+00:05:25,724 --> 00:05:26,403
+Nhìn kìa:
 
 98
-00:06:30,037 --> 00:06:33,606
-Chỉ dùng ba không điểm, đường màu đỏ còn khá thô.
+00:05:26,403 --> 00:05:30,704
+các bậc thang hiện ra sắc nét, đúng tại các số nguyên tố!
 
 99
-00:06:33,606 --> 00:06:37,977
-Dùng một trăm không điểm, đường xanh bám sát từng bậc thang.
+00:05:30,704 --> 00:05:34,628
+Số nguyên tố chính là bản hòa âm của các điểm không.
 
 100
-00:06:37,977 --> 00:06:42,930
-Chỉ từ các không điểm, ta dựng lại được vị trí của các số nguyên tố!
+00:05:39,483 --> 00:05:42,266
+Bây giờ, vì sao lại là một phần hai?
 
 101
-00:06:44,883 --> 00:06:49,021
-Mỗi cặp không điểm ρ bằng β cộng trừ i γ đóng góp một sóng,
+00:05:42,266 --> 00:05:46,439
+Mỗi con sóng to dần như x mũ phần thực của điểm không.
 
 102
-00:06:49,021 --> 00:06:51,195
-với biên độ x mũ β và tần số γ.
+00:05:46,439 --> 00:05:50,226
+Nếu phần thực là một phần hai, sóng lớn cỡ căn x.
 
 103
-00:06:51,195 --> 00:06:54,351
-Trên hình là sóng của ba không điểm đầu tiên.
+00:05:50,976 --> 00:05:52,246
+Căn x rất quen thuộc:
 
 104
-00:06:54,351 --> 00:07:00,313
-Các không điểm giống như những nốt nhạc, cùng nhau tạo nên bản nhạc của số nguyên tố.
+00:05:52,246 --> 00:05:57,505
+tung một đồng xu công bằng n lần, độ chênh giữa số lần sấp và ngửa thường chỉ cỡ căn n.
 
 105
-00:07:01,650 --> 00:07:05,593
-Biên độ của mỗi sóng là x mũ β, với β là phần thực của ρ.
+00:05:57,505 --> 00:05:59,983
+Đó là độ lệch tự nhiên của sự ngẫu nhiên.
 
 106
-00:07:05,593 --> 00:07:09,398
-Nếu mọi β bằng một phần hai, mọi sóng chỉ lớn cỡ căn x.
+00:06:01,233 --> 00:06:06,502
+Và đây là độ lệch thật của số nguyên tố, đã chia cho căn x, đo tới một triệu.
 
 107
-00:07:09,398 --> 00:07:12,927
-von Koch chứng minh năm một nghìn chín trăm lẻ một:
+00:06:06,502 --> 00:06:11,428
+Nó cứ dao động, nhưng luôn gọn trong một dải hẹp, đúng như tung đồng xu.
 
 108
-00:07:12,927 --> 00:07:18,946
-giả thuyết Riemann tương đương với việc sai số giữa pi của x và Li của x không vượt quá
+00:06:12,678 --> 00:06:17,368
+Nếu có một điểm không lệch khỏi đường, ví dụ phần thực là không phẩy tám,
 
 109
-00:07:18,946 --> 00:07:20,745
-cỡ căn x nhân lô ga rít x.
+00:06:17,368 --> 00:06:21,736
+con sóng của nó sẽ to như x mũ không phẩy tám, lấn át mọi sóng khác:
 
 110
-00:07:20,745 --> 00:07:21,714
-Nói cách khác:
+00:06:21,736 --> 00:06:24,627
+số nguyên tố sẽ có một kiểu thiên lệch kỳ lạ.
 
 111
-00:07:21,714 --> 00:07:24,550
-số nguyên tố phân bố đều đặn nhất có thể.
+00:06:24,627 --> 00:06:26,105
+Giả thuyết Riemann nói:
 
 112
-00:07:26,516 --> 00:07:29,697
-Trước khi đi vào phương pháp, hãy nhìn tận mắt.
+00:06:26,105 --> 00:06:27,325
+không có chuyện đó.
 
 113
-00:07:29,697 --> 00:07:34,298
-Hình bên trái tô màu lô ga rít của trị tuyệt đối ζ trên dải tới hạn,
+00:06:27,325 --> 00:06:32,272
+Số nguyên tố ngẫu nhiên đúng như một đồng xu công bằng, không hơn, không kém.
 
 114
-00:07:34,298 --> 00:07:36,464
-với t từ không đến bốn mươi lăm.
+00:06:35,150 --> 00:06:36,376
+Một manh mối nữa.
 
 115
-00:07:36,464 --> 00:07:38,697
-Các chấm tối là nơi ζ bằng không:
+00:06:36,376 --> 00:06:39,620
+Riemann chứng minh hàm zeta có một tấm gương:
 
 116
-00:07:38,697 --> 00:07:42,622
-tất cả đều nằm thẳng hàng trên đường nét đứt một phần hai.
+00:06:39,620 --> 00:06:43,153
+giá trị tại s và tại một trừ s gắn chặt với nhau.
 
 117
-00:07:42,622 --> 00:07:48,644
-Hình bên phải vẽ đường cong ζ của một phần hai cộng i t khi t chạy từ không đến bốn mươi.
+00:06:43,153 --> 00:06:46,182
+Tấm gương đặt đúng tại đường một phần hai.
 
 118
-00:07:48,644 --> 00:07:52,366
-Mỗi lần đường cong đi qua gốc tọa độ là một không điểm.
+00:06:46,932 --> 00:06:51,302
+Vì vậy, điểm không luôn có ảnh qua gương, và cả ảnh qua trục ngang.
 
 119
-00:07:53,716 --> 00:07:55,441
-Nhưng có một vấn đề tinh tế:
+00:06:51,302 --> 00:06:55,346
+Một điểm không lệch khỏi đường sẽ kéo theo cả một bộ bốn điểm.
 
 120
-00:07:55,441 --> 00:07:57,103
-máy tính chỉ tính gần đúng.
+00:06:56,896 --> 00:06:58,130
+Giả thuyết Riemann nói:
 
 121
-00:07:57,103 --> 00:08:01,230
-Làm sao chứng minh một không điểm nằm đúng trên đường một phần hai,
+00:06:58,130 --> 00:07:02,798
+mọi điểm không đều nằm ngay trên mặt gương, nơi điểm không và ảnh của nó trùng làm một.
 
 122
-00:08:01,230 --> 00:08:03,940
-chứ không phải lệch đi mười mũ trừ một trăm?
+00:07:05,650 --> 00:07:10,507
+Vậy làm sao kiểm tra một điểm không nằm đúng trên đường một phần hai?
 
 123
-00:08:03,940 --> 00:08:07,573
-Ý tưởng tuyệt đẹp của Hardy và Riemann giải quyết việc này.
+00:07:10,507 --> 00:07:13,957
+Trên đường này, zeta là một số phức, một mũi tên.
 
 124
-00:08:09,516 --> 00:08:10,236
-Bước một.
+00:07:13,957 --> 00:07:19,237
+Nhưng nếu xoay mũi tên đi một góc theta của t, một góc tính được chính xác,
 
 125
-00:08:10,236 --> 00:08:15,671
-Nhân ζ của một phần hai cộng i t với một thừa số pha e mũ i θ của t,
+00:07:19,237 --> 00:07:21,138
+nó luôn nằm trên trục thực.
 
 126
-00:08:15,671 --> 00:08:18,468
-trong đó θ là hàm θ Riemann Siegel.
+00:07:21,138 --> 00:07:24,235
+Ta được một số thực, gọi là hàm Z của Hardy.
 
 127
-00:08:18,468 --> 00:08:20,387
-Ta được hàm Z của Hardy.
+00:07:24,985 --> 00:07:29,411
+Một đại lượng thực đi từ dương sang âm thì bắt buộc phải đi qua số không,
 
 128
-00:08:20,387 --> 00:08:24,064
-Nhờ phương trình hàm, Z của t luôn là số thực,
+00:07:29,411 --> 00:07:33,593
+như con đường từ bờ sông này sang bờ kia thì phải băng qua dòng sông.
 
 129
-00:08:24,064 --> 00:08:28,060
-và có cùng trị tuyệt đối với ζ trên đường tới hạn.
+00:07:33,593 --> 00:07:38,322
+Vậy mỗi lần Z đổi dấu là một điểm không nằm chính xác trên đường một phần hai.
 
 130
-00:08:29,416 --> 00:08:31,327
-Vì Z là hàm thực và liên tục,
+00:07:38,322 --> 00:07:41,414
+Không cần độ chính xác tuyệt đối, chỉ cần biết dấu.
 
 131
-00:08:31,327 --> 00:08:35,479
-nếu Z đổi dấu giữa a và bê thì theo định lý giá trị trung gian,
+00:07:42,664 --> 00:07:45,506
+Đến t bằng năm mươi, ta đếm được mười lần đổi dấu:
 
 132
-00:08:35,479 --> 00:08:37,984
-Z phải bằng không ở đâu đó giữa chúng.
+00:07:45,506 --> 00:07:47,837
+mười điểm không chắc chắn nằm trên đường.
 
 133
-00:08:37,984 --> 00:08:43,190
-Đó là một không điểm nằm đúng trên đường một phần hai, không lệch một chút nào.
+00:07:51,692 --> 00:07:55,639
+Nhưng đổi dấu chỉ bắt được những điểm không nằm trên đường.
 
 134
-00:08:43,190 --> 00:08:48,199
-Ta chỉ cần biết dấu của Z, nên sai số tính toán nhỏ không làm hỏng kết luận.
+00:07:55,639 --> 00:07:59,051
+Nếu có một điểm không lệch ra ngoài, nó sẽ lẩn mất.
 
 135
-00:08:48,199 --> 00:08:52,153
-Trên đồ thị, Z của t từ không đến năm mươi đổi dấu mười lần:
+00:07:59,051 --> 00:08:03,266
+Ta cần đếm tất cả điểm không trong cả vùng, dù chúng nằm ở đâu.
 
 136
-00:08:52,153 --> 00:08:53,932
-mười không điểm trên đường.
+00:08:04,016 --> 00:08:07,390
+Mẹo ở đây giống như dắt chó đi dạo quanh một cái cây.
 
 137
-00:08:55,883 --> 00:08:56,496
-Bước hai:
+00:08:07,390 --> 00:08:12,482
+Đi một vòng quanh hình chữ nhật này, và nhìn xem giá trị zeta, như sợi dây xích,
 
 138
-00:08:56,496 --> 00:08:57,723
-tính Z thật nhanh.
+00:08:12,482 --> 00:08:14,710
+quấn quanh số không bao nhiêu vòng.
 
 139
-00:08:57,723 --> 00:09:01,812
-Công thức Riemann Siegel nói rằng Z của t bằng hai lần tổng,
+00:08:14,710 --> 00:08:18,848
+Mỗi điểm không nằm bên trong làm sợi dây quấn thêm đúng một vòng.
 
 140
-00:09:01,812 --> 00:09:07,536
-với n từ một đến căn của t chia hai pi, của cos của θ trừ t lô ga rít n, chia căn n,
+00:08:29,598 --> 00:08:30,673
+Đi hết một vòng:
 
 141
-00:09:07,536 --> 00:09:09,989
-cộng một số hạng hiệu chỉnh nhỏ dần.
+00:08:30,673 --> 00:08:35,041
+sợi dây quấn đúng sáu vòng, nên bên trong có đúng sáu điểm không.
 
 142
-00:09:09,989 --> 00:09:14,010
-Thê ta có công thức xấp xỉ rất chính xác như trên màn hình.
+00:08:35,041 --> 00:08:40,416
+Mà trên đường một phần hai, đến độ cao bốn mươi, ta đã đếm được sáu lần đổi dấu.
 
 143
-00:09:15,350 --> 00:09:19,431
-Điều kỳ diệu là chỉ cần khoảng căn t số hạng, thay vì vô hạn.
+00:08:41,166 --> 00:08:42,063
+Sáu bằng sáu.
 
 144
-00:09:19,431 --> 00:09:23,779
-Ở độ cao mười mũ mười hai, chỉ cần khoảng bốn trăm nghìn số hạng.
+00:08:42,063 --> 00:08:45,441
+Không còn chỗ cho điểm không nào trốn khỏi đường.
 
 145
-00:09:23,779 --> 00:09:28,998
-Thú vị là chính Riemann đã dùng công thức này để tính vài không điểm đầu tiên,
+00:08:45,441 --> 00:08:49,302
+Đó chính là cách máy tính kiểm chứng giả thuyết Riemann:
 
 146
-00:09:28,998 --> 00:09:30,336
-nhưng không công bố.
+00:08:49,302 --> 00:08:53,439
+đếm đổi dấu trên đường, đếm tổng số trong vùng, rồi so sánh.
 
 147
-00:09:30,336 --> 00:09:33,279
-Mãi đến năm một nghìn chín trăm ba mươi hai,
+00:08:53,439 --> 00:08:56,472
+Phương pháp này được Alan Turing hoàn thiện.
 
 148
-00:09:33,279 --> 00:09:36,491
-Siegel mới tìm ra nó trong bản thảo của Riemann.
+00:08:59,358 --> 00:09:02,243
+Riemann tự tính tay vài điểm không đầu tiên.
 
 149
-00:09:36,491 --> 00:09:42,244
-Sau này, thuật toán của Odlyzko và Schönhage cho phép tính hàng loạt giá trị cùng lúc,
+00:09:02,243 --> 00:09:07,750
+Năm 1953, Turing dùng một trong những máy tính đầu tiên kiểm tra hơn một nghìn điểm.
 
 150
-00:09:42,244 --> 00:09:43,582
-nhanh hơn rất nhiều.
+00:09:07,750 --> 00:09:12,012
+Ngày nay, hơn mười nghìn tỉ điểm không đầu tiên đã được kiểm tra:
 
 151
-00:09:45,516 --> 00:09:46,150
-Bước ba.
+00:09:12,012 --> 00:09:14,569
+tất cả đều nằm trên đường một phần hai.
 
 152
-00:09:46,150 --> 00:09:52,646
-Đếm số lần đổi dấu chỉ cho ta biết có ít nhất bao nhiêu không điểm nằm trên đường.
+00:09:15,319 --> 00:09:20,010
+Nhưng có vô hạn điểm không, nên kiểm tra bao nhiêu cũng không phải là chứng minh.
 
 153
-00:09:52,646 --> 00:09:56,924
-Biết đâu vẫn còn những không điểm nằm lệch khỏi đường?
+00:09:20,010 --> 00:09:25,048
+Đến nay, người ta mới chứng minh được hơn bốn mươi phần trăm điểm không nằm trên đường.
 
 154
-00:09:56,924 --> 00:10:02,549
-Để loại trừ, ta đếm tổng số không điểm trong dải tới hạn, đến độ cao T.
+00:09:26,900 --> 00:09:28,672
+Vì sao điều này quan trọng?
 
 155
-00:10:02,549 --> 00:10:04,213
-Gọi số đó là n của T.
+00:09:28,672 --> 00:09:33,662
+Mã hóa RSA bảo vệ internet cần những số nguyên tố dài khoảng ba trăm chữ số.
 
 156
-00:10:04,213 --> 00:10:10,868
-Nhờ nguyên lý argument trong giải tích phức, n của T bằng θ của T chia pi, cộng một,
+00:09:33,662 --> 00:09:35,828
+Quy luật một phần log x cho biết:
 
 157
-00:10:10,868 --> 00:10:15,463
-cộng s của T, với s là một hàm rất nhỏ, đo argument của ζ.
+00:09:35,828 --> 00:09:38,848
+cứ khoảng bảy trăm số thì có một số nguyên tố,
 
 158
-00:10:16,816 --> 00:10:19,640
-Công thức Riemann von Mangoldt cho xấp xỉ:
+00:09:38,848 --> 00:09:42,524
+nên máy tính bốc ngẫu nhiên vài trăm số là tìm được một.
 
 159
-00:10:19,640 --> 00:10:25,155
-n của T xấp xỉ T chia hai pi, nhân lô ga rít của T chia hai pi, trừ T chia hai pi,
+00:09:42,524 --> 00:09:47,579
+Giả thuyết Riemann là lời bảo đảm chính xác nhất cho những ước lượng như vậy.
 
 160
-00:10:25,155 --> 00:10:26,365
-cộng bảy phần tám.
+00:09:48,329 --> 00:09:48,907
+Tóm lại:
 
 161
-00:10:26,365 --> 00:10:30,265
-Trên hình, đường bậc thang màu vàng là số không điểm thật,
+00:09:48,907 --> 00:09:52,087
+số nguyên tố là bản nhạc của các điểm không.
 
 162
-00:10:30,265 --> 00:10:32,552
-đường nét đứt là công thức xấp xỉ:
+00:09:52,087 --> 00:09:57,795
+Đường một phần hai nghĩa là số nguyên tố ngẫu nhiên đúng như đồng xu công bằng.
 
 163
-00:10:32,552 --> 00:10:33,829
-khớp đến kinh ngạc.
+00:09:57,795 --> 00:10:02,564
+Và ta kiểm tra bằng cách đếm số lần đổi dấu, rồi đếm số vòng quấn.
 
 164
-00:10:35,783 --> 00:10:37,280
-Bước bốn là so sánh.
-
-165
-00:10:37,280 --> 00:10:39,752
-Quy trình kiểm chứng gồm ba bước.
-
-166
-00:10:39,752 --> 00:10:40,051
-Một:
-
-167
-00:10:40,051 --> 00:10:44,544
-tính Z trên một lưới điểm, đếm số lần đổi dấu, được n không,
-
-168
-00:10:44,544 --> 00:10:47,464
-số không điểm chắc chắn nằm trên đường.
-
-169
-00:10:47,464 --> 00:10:47,764
-Hai:
-
-170
-00:10:47,764 --> 00:10:51,208
-xác định chính xác tổng số không điểm n của T.
-
-171
-00:10:51,208 --> 00:10:51,433
-Ba:
-
-172
-00:10:51,433 --> 00:10:56,675
-nếu hai số bằng nhau, thì không còn chỗ cho không điểm nào lệch đường,
-
-173
-00:10:56,675 --> 00:10:59,670
-và giả thuyết Riemann đúng đến độ cao T.
-
-174
-00:11:01,016 --> 00:11:03,379
-Turing, cũng là cha đẻ của máy tính,
-
-175
-00:11:03,379 --> 00:11:09,088
-năm một nghìn chín trăm năm mươi ba đã tìm ra cách xác định chính xác n của T bằng cách
-
-176
-00:11:09,088 --> 00:11:13,616
-ước lượng tích phân của hàm s, thay vì tính trực tiếp argument của ζ.
-
-177
-00:11:13,616 --> 00:11:17,816
-Để chọn lưới điểm, người ta dùng các điểm Gram, nơi θ bằng n pi.
-
-178
-00:11:17,816 --> 00:11:22,279
-Thường thì Z đổi dấu luân phiên tại các điểm Gram, gọi là luật Gram.
-
-179
-00:11:22,279 --> 00:11:26,479
-Khi luật này sai, lần đầu tiên tại n bằng một trăm hai mươi sáu,
-
-180
-00:11:26,479 --> 00:11:30,022
-ta chia nhỏ lưới để tìm thêm các lần đổi dấu bị thiếu.
-
-181
-00:11:31,983 --> 00:11:33,997
-Đây là lịch sử kiểm chứng.
-
-182
-00:11:33,997 --> 00:11:36,321
-Riemann tự tính ba không điểm.
-
-183
-00:11:36,321 --> 00:11:39,032
-Gram năm một nghìn chín trăm lẻ ba:
-
-184
-00:11:39,032 --> 00:11:39,730
-mười lăm.
-
-185
-00:11:39,730 --> 00:11:40,582
-Titchmarsh:
-
-186
-00:11:40,582 --> 00:11:41,666
-hơn một nghìn.
-
-187
-00:11:41,666 --> 00:11:44,145
-Turing trên máy tính Manchester:
-
-188
-00:11:44,145 --> 00:11:46,159
-một nghìn một trăm lẻ bốn.
-
-189
-00:11:46,159 --> 00:11:52,124
-Đến năm hai nghìn lẻ bốn, Gourdon kiểm tra mười nghìn tỷ không điểm đầu tiên.
-
-190
-00:11:52,124 --> 00:11:55,146
-Tất cả đều nằm trên đường một phần hai.
-
-191
-00:11:56,483 --> 00:11:57,968
-Năm hai nghìn hai mươi mốt,
-
-192
-00:11:57,968 --> 00:12:02,862
-Platt và Trudgian chứng minh một cách chặt chẽ rằng giả thuyết Riemann đúng cho mọi không
-
-193
-00:12:02,862 --> 00:12:05,282
-điểm có độ cao đến ba nhân mười mũ mười hai.
-
-194
-00:12:05,282 --> 00:12:09,956
-Odlyzko còn kiểm tra các không điểm ở rất cao, quanh không điểm thứ mười mũ hai mươi,
-
-195
-00:12:09,956 --> 00:12:14,686
-và phát hiện khoảng cách giữa chúng tuân theo cùng phân phối với trị riêng của ma trận
-
-196
-00:12:14,686 --> 00:12:16,501
-ngẫu nhiên trong vật lý lượng tử.
-
-197
-00:12:16,501 --> 00:12:17,326
-Nhưng nhớ rằng:
-
-198
-00:12:17,326 --> 00:12:20,900
-kiểm chứng hàng nghìn tỷ trường hợp vẫn không phải là chứng minh.
-
-199
-00:12:22,850 --> 00:12:23,688
-Bài tập một.
-
-200
-00:12:23,688 --> 00:12:29,488
-Chứng minh hàm ζ không có không điểm nào trong nửa mặt phẳng phần thực lớn hơn một.
-
-201
-00:12:29,488 --> 00:12:31,584
-Hãy tạm dừng để thử trước nhé.
-
-202
-00:12:32,950 --> 00:12:33,655
-Lời giải.
-
-203
-00:12:33,655 --> 00:12:36,632
-Với σ lớn hơn một, ta dùng tích Euler.
-
-204
-00:12:36,632 --> 00:12:40,549
-Nghịch đảo của ζ bằng tích của một trừ p mũ trừ s.
-
-205
-00:12:40,549 --> 00:12:45,171
-Mỗi thừa số có trị tuyệt đối không quá một cộng p mũ trừ σ.
-
-206
-00:12:45,171 --> 00:12:48,618
-Khi khai triển tích của một cộng p mũ trừ σ,
-
-207
-00:12:48,618 --> 00:12:53,946
-ta được tổng của n mũ trừ σ trên các số n không có ước chính phương,
-
-208
-00:12:53,946 --> 00:12:56,296
-nên nó không vượt quá ζ của σ.
-
-209
-00:12:57,650 --> 00:13:04,074
-Vậy trị tuyệt đối của ζ của s lớn hơn hoặc bằng một chia ζ của σ, một số dương hữu hạn.
-
-210
-00:13:04,074 --> 00:13:05,920
-Do đó ζ không bằng không.
-
-211
-00:13:05,920 --> 00:13:11,679
-Chính vì vậy mà các không điểm thú vị phải nằm ở vùng σ nhỏ hơn hoặc bằng một.
-
-212
-00:13:13,616 --> 00:13:14,422
-Bài tập hai.
-
-213
-00:13:14,422 --> 00:13:17,377
-Dùng phương trình hàm để tính ζ của trừ một,
-
-214
-00:13:17,377 --> 00:13:22,279
-và chứng minh ζ của trừ hai n bằng không với mọi n lớn hơn hoặc bằng một.
-
-215
-00:13:23,616 --> 00:13:26,274
-Thay s bằng trừ một vào phương trình hàm:
-
-216
-00:13:26,274 --> 00:13:31,396
-hai mũ trừ một, nhân pi mũ trừ hai, nhân sin của trừ pi chia hai, bằng trừ một,
-
-217
-00:13:31,396 --> 00:13:35,674
-nhân Gamma của hai bằng một, nhân ζ của hai bằng pi bình chia sáu.
-
-218
-00:13:35,674 --> 00:13:37,814
-Kết quả là trừ một phần mười hai.
-
-219
-00:13:37,814 --> 00:13:43,454
-Đây chính là nguồn gốc của câu nói nổi tiếng một cộng hai cộng ba cộng mãi mãi bằng trừ
-
-220
-00:13:43,454 --> 00:13:44,621
-một phần mười hai.
-
-221
-00:13:44,621 --> 00:13:46,241
-Thực ra chuỗi đó phân kỳ,
-
-222
-00:13:46,241 --> 00:13:51,298
-chỉ có hàm ζ đã thác triển mới nhận giá trị trừ một phần mười hai tại trừ một.
-
-223
-00:13:52,650 --> 00:13:56,014
-Với s bằng trừ hai n, sin của trừ n pi bằng không,
-
-224
-00:13:56,014 --> 00:14:01,869
-trong khi Gamma của một cộng hai n bằng hai n giai thừa và ζ của một cộng hai n đều hữu
-
-225
-00:14:01,869 --> 00:14:02,138
-hạn.
-
-226
-00:14:02,138 --> 00:14:04,224
-Vậy ζ của trừ hai n bằng không:
-
-227
-00:14:04,224 --> 00:14:06,849
-đây chính là các không điểm tầm thường.
-
-228
-00:14:08,783 --> 00:14:09,614
-Bài tập ba.
-
-229
-00:14:09,614 --> 00:14:12,786
-Cho ρ là một không điểm trong dải tới hạn.
-
-230
-00:14:12,786 --> 00:14:19,054
-Chứng minh liên hợp của ρ, một trừ ρ, và một trừ liên hợp của ρ cũng là không điểm.
-
-231
-00:14:20,416 --> 00:14:21,053
-Lời giải.
-
-232
-00:14:21,053 --> 00:14:22,608
-Chuỗi ζ có hệ số thực,
-
-233
-00:14:22,608 --> 00:14:28,194
-nên ζ của liên hợp s bằng liên hợp của ζ s; do đó liên hợp của ρ là không điểm.
-
-234
-00:14:28,194 --> 00:14:34,558
-Tiếp theo, ξ của ρ bằng không, nên theo phương trình hàm, ξ của một trừ ρ cũng bằng không.
-
-235
-00:14:34,558 --> 00:14:40,851
-Trong dải tới hạn, thừa số đứng trước ζ trong ξ khác không, vì Gamma không có không điểm,
-
-236
-00:14:40,851 --> 00:14:43,043
-nên ζ của một trừ ρ bằng không.
-
-237
-00:14:43,043 --> 00:14:45,305
-Tương tự với một trừ liên hợp ρ.
-
-238
-00:14:45,305 --> 00:14:51,598
-Nếu phần thực β khác một phần hai, thì một trừ liên hợp ρ có phần thực một trừ β, khác β:
-
-239
-00:14:51,598 --> 00:14:55,275
-ta có một cặp không điểm đối xứng qua đường tới hạn.
-
-240
-00:14:55,275 --> 00:14:59,730
-Đó là lý do một không điểm trên đường thì có thể đứng một mình,
-
-241
-00:14:59,730 --> 00:15:02,841
-còn không điểm lệch đường luôn đi thành cặp.
-
-242
-00:15:04,783 --> 00:15:07,966
-Bài tập bốn, thử nghiệm thật trên đường một phần hai.
-
-243
-00:15:07,966 --> 00:15:10,850
-Dùng số hạng chính của công thức Riemann Siegel,
-
-244
-00:15:10,850 --> 00:15:15,054
-chứng tỏ có một không điểm trên đường với t giữa mười bốn và mười lăm.
-
-245
-00:15:16,416 --> 00:15:17,057
-Lời giải.
-
-246
-00:15:17,057 --> 00:15:22,686
-Với t bằng mười bốn, n bằng phần nguyên của căn mười bốn chia hai pi, bằng một.
-
-247
-00:15:22,686 --> 00:15:24,752
-Vậy Z của t xấp xỉ hai cos θ.
-
-248
-00:15:24,752 --> 00:15:26,177
-Tính θ của mười bốn:
-
-249
-00:15:26,177 --> 00:15:31,164
-bảy nhân lô ga rít của mười bốn chia hai pi, trừ bảy, trừ pi chia tám,
-
-250
-00:15:31,164 --> 00:15:36,365
-cộng một phần sáu trăm bảy mươi hai, được khoảng trừ một phẩy bảy tám ba.
-
-251
-00:15:36,365 --> 00:15:40,783
-Vậy Z của mười bốn xấp xỉ hai cos của trừ một phẩy bảy tám ba,
-
-252
-00:15:40,783 --> 00:15:43,205
-khoảng trừ không phẩy bốn hai, âm.
-
-253
-00:15:43,205 --> 00:15:47,195
-Tương tự, θ của mười lăm khoảng trừ một phẩy ba sáu năm,
-
-254
-00:15:47,195 --> 00:15:50,757
-và Z của mười lăm khoảng dương không phẩy bốn mốt.
-
-255
-00:15:52,116 --> 00:15:53,905
-Z đổi dấu từ âm sang dương,
-
-256
-00:15:53,905 --> 00:15:59,071
-nên có một không điểm trên đường một phần hai với γ giữa mười bốn và mười lăm.
-
-257
-00:15:59,071 --> 00:16:03,178
-Đó chính là không điểm đầu tiên, mười bốn phẩy một ba bốn bảy.
-
-258
-00:16:03,178 --> 00:16:08,344
-Giá trị chính xác là trừ không phẩy một không sáu và dương không phẩy bảy hai.
-
-259
-00:16:08,344 --> 00:16:10,861
-Xấp xỉ của ta khá thô, nhưng đúng dấu,
-
-260
-00:16:10,861 --> 00:16:16,359
-và với một cận sai số chặt chẽ cho số hạng hiệu chỉnh, như thế là đủ để chứng minh.
-
-261
-00:16:18,316 --> 00:16:19,067
-Bài tập năm:
-
-262
-00:16:19,067 --> 00:16:21,195
-làm trọn vẹn quy trình kiểm chứng.
-
-263
-00:16:21,195 --> 00:16:26,765
-Chứng minh rằng tất cả các không điểm với γ giữa không và một trăm đều nằm trên đường một
-
-264
-00:16:26,765 --> 00:16:27,329
-phần hai.
-
-265
-00:16:28,683 --> 00:16:29,241
-Lời giải.
-
-266
-00:16:29,241 --> 00:16:29,800
-Bước một:
-
-267
-00:16:29,800 --> 00:16:31,227
-đếm tổng số không điểm.
-
-268
-00:16:31,227 --> 00:16:35,818
-Công thức xấp xỉ cho một trăm chia hai pi bằng mười lăm phẩy chín một năm,
-
-269
-00:16:35,818 --> 00:16:40,782
-nhân lô ga rít của nó bằng hai phẩy bảy sáu bảy, trừ mười lăm phẩy chín một năm,
-
-270
-00:16:40,782 --> 00:16:44,194
-cộng không phẩy tám bảy lăm, được khoảng hai mươi chín.
-
-271
-00:16:44,194 --> 00:16:49,592
-Chính xác hơn, θ của một trăm chia pi cộng một bằng hai mươi chín phẩy không không hai,
-
-272
-00:16:49,592 --> 00:16:53,563
-và phương pháp Turing cho phép khẳng định s của một trăm đủ nhỏ,
-
-273
-00:16:53,563 --> 00:16:56,231
-nên n của một trăm bằng đúng hai mươi chín.
-
-274
-00:16:56,231 --> 00:16:56,790
-Bước hai:
-
-275
-00:16:56,790 --> 00:17:01,691
-tính Z trên lưới bước không phẩy không một, đếm được hai mươi chín lần đổi dấu.
-
-276
-00:17:01,691 --> 00:17:02,188
-Bước ba:
-
-277
-00:17:02,188 --> 00:17:07,275
-hai số bằng nhau, nên cả hai mươi chín không điểm đều nằm trên đường một phần hai.
-
-278
-00:17:07,275 --> 00:17:11,743
-Đây chính là cách các nhà toán học đã kiểm tra hàng nghìn tỷ không điểm,
-
-279
-00:17:11,743 --> 00:17:13,666
-chỉ là với T lớn hơn rất nhiều.
-
-280
-00:17:15,616 --> 00:17:16,165
-Tóm lại.
-
-281
-00:17:16,165 --> 00:17:16,439
-Một:
-
-282
-00:17:16,439 --> 00:17:22,061
-hàm ζ vừa là một tổng trên mọi số tự nhiên, vừa là một tích trên mọi số nguyên tố.
-
-283
-00:17:22,061 --> 00:17:22,336
-Hai:
-
-284
-00:17:22,336 --> 00:17:27,204
-phương trình hàm làm cho hàm ζ đối xứng qua đường tới hạn một phần hai.
-
-285
-00:17:27,204 --> 00:17:27,410
-Ba:
-
-286
-00:17:27,410 --> 00:17:31,112
-các không điểm không tầm thường nằm trong dải tới hạn,
-
-287
-00:17:31,112 --> 00:17:35,637
-và giả thuyết Riemann nói rằng tất cả nằm trên đường một phần hai.
-
-288
-00:17:35,637 --> 00:17:35,912
-Bốn:
-
-289
-00:17:35,912 --> 00:17:40,574
-qua công thức hiện, mỗi không điểm là một nốt nhạc của số nguyên tố,
-
-290
-00:17:40,574 --> 00:17:44,757
-và giả thuyết Riemann tương đương với sai số nhỏ nhất có thể.
-
-291
-00:17:44,757 --> 00:17:45,031
-Năm:
-
-292
-00:17:45,031 --> 00:17:49,556
-để kiểm chứng, ta xét dấu của hàm Z bằng công thức Riemann Siegel,
-
-293
-00:17:49,556 --> 00:17:53,327
-và đếm chính xác số không điểm bằng phương pháp Turing.
-
-294
-00:17:53,327 --> 00:17:53,602
-Sáu:
-
-295
-00:17:53,602 --> 00:17:59,430
-hơn mười nghìn tỷ không điểm đã được kiểm tra, nhưng bài toán vẫn chờ một chứng minh.
-
-296
-00:17:59,430 --> 00:18:03,064
-Biết đâu người giải được nó lại là một trong các bạn.
-
-297
-00:18:03,064 --> 00:18:04,915
-Cảm ơn các bạn đã theo dõi!
-
-298
-00:18:06,850 --> 00:18:09,445
-Hẹn gặp lại các bạn trong video tiếp theo.
+00:10:02,564 --> 00:10:03,865
+Cảm ơn bạn đã xem.
 

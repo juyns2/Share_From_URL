@@ -1,40 +1,35 @@
-# Video bài giảng: Lý thuyết Galois (tiếng Việt)
+# Video: Vì sao KHÔNG có công thức nghiệm cho phương trình bậc 5? (Lý thuyết Galois bằng hình ảnh)
 
-`Ly_thuyet_Galois.mp4` là video thuyết minh tiếng Việt, 1080p, kèm phụ đề tiếng Việt (bật/tắt trong trình phát; bản rời là `Ly_thuyet_Galois.srt`).
+`Ly_thuyet_Galois.mp4` là video hình động 1080p, dài khoảng 12 phút, có thuyết minh và phụ đề tiếng Việt (bản rời: `Ly_thuyet_Galois.srt`). Bản 720p để xem trên điện thoại nằm trong `player/` (có nút tua, chạm giữ để xem 2×, mục lục chương).
 
-## Nội dung
-1. **Mở đầu**: vì sao không có công thức nghiệm tổng quát cho phương trình bậc 5
-2. **Nền tảng**: trường, mở rộng trường, bậc, định lý tháp, đa thức tối tiểu, tiêu chuẩn Eisenstein, trường phân rã, mở rộng Galois
-3. **Nhóm Galois**: định nghĩa; Ví dụ 1 là `Q(√2)` và `Q(∛2)`; Ví dụ 2 là `Q(√2,√3)` với nhóm Klein V₄
-4. **Định lý cơ bản** của lý thuyết Galois, kèm sơ đồ tương ứng giữa nhóm con và trường trung gian
-5. **Các ví dụ lớn**: `x³−2` (nhóm S₃), trường chia đường tròn `Q(ζ₅)`, trường hữu hạn và Frobenius
-6. **Giải được bằng căn**: nhóm giải được, S₅ không giải được, bổ đề về nhóm S_p
-7. **5 bài tập có lời giải**:
-   - Bài 1: đa thức tối tiểu của `√2+√3`, chứng minh `Q(√2+√3)=Q(√2,√3)`
-   - Bài 2: nhóm Galois của `x⁴−2` là D₄
-   - Bài 3: các trường con của `F₆₄`
-   - Bài 4: `x⁵−6x+3` không giải được bằng căn
-   - Bài 5: trường con bậc 2 của `Q(ζ₇)` là `Q(√−7)`
-8. **Tổng kết** quy trình tính nhóm Galois, kèm bài tự luyện
+Video không dạy theo kiểu định nghĩa rồi định lý. Mỗi ý được **nhìn thấy** qua một hình chuyển động:
 
-## Âm thanh (miễn phí)
-- **Giọng đọc**: giọng neural tiếng Việt `vi-VN-HoaiMyNeural` của Microsoft Edge (tính năng Đọc to miễn phí), gọi qua thư viện [edge-tts](https://github.com/rany2/edge-tts). Nếu không có mạng, có thể dùng giọng offline [Piper](https://github.com/rhasspy/piper) `vi_VN-vais1000-medium`, nhưng giọng này nghe giống máy hơn.
-- **Nhạc nền và tiếng chuông chuyển cảnh**: tổng hợp bằng code trong `build.py` (sóng sine, hợp âm Cmaj7–Am7–Fmaj7–G6). Không lấy từ nguồn nào khác nên không có vấn đề bản quyền.
+| Phần | Ý chính | Hình động |
+|---|---|---|
+| Mở đầu | 300 năm không ai tìm ra công thức bậc 5 | dòng thời gian, công thức bậc 2, 3, 4 dài dần |
+| 1 · Đối xứng | đối xứng = biến đổi mà nhìn vào không nhận ra | tam giác xoay và lật; hình vuông bị bẻ thành cái nơ |
+| | i và −i không phân biệt được | soi mặt phẳng phức qua gương |
+| | đổi √2 ↔ −√2 không làm sai đẳng thức nào: chứng minh một câu | a + b√2 = 0 ⇒ a = b = 0 |
+| 2 · Nghiệm là hình | nghiệm của x³ = 2 là tam giác đều, của x⁴ = 2 là hình vuông | xoay bằng ω, lật bằng liên hợp; 8 chứ không phải 24 |
+| 3 · Công thức phá đối xứng | √ là công tắc, ∛ là núm vặn | 6 → 3 → 1 (Cardano), 24 → 12 → 4 → 2 → 1 (Ferrari) |
+| | bậc 5 kẹt ở 60 | khối 20 mặt xoay |
+| 4 · Chứng minh bằng mắt (Arnold) | hệ số đi một vòng thì nghiệm đổi chỗ | 5 nghiệm nhảy múa |
+| | căn thức chỉ nhớ "đã xoay bao nhiêu" nên vòng giao hoán tử đưa nó về chỗ cũ | √z đi nửa vòng; núm vặn A·B·A⁻¹·B⁻¹ |
+| | với 5 nghiệm, giao hoán tử lồng mãi vẫn xáo trộn nghiệm | [C, D] lại là vòng xoay 3 nghiệm |
+| Tổng kết | gấp đôi khối lập phương bất khả; trường Galois trong mã QR, CD, AES | |
 
-## Dựng lại video
+## Dựng lại
 ```bash
 pip install matplotlib numpy scipy pillow edge-tts
-# giọng nữ HoaiMy (dùng cho video này); giọng nam: edge:vi-VN-NamMinhNeural
-python3 build.py work/ edge:vi-VN-HoaiMyNeural Ly_thuyet_Galois.mp4
+python3 scenes.py --work work            # toàn bộ video (giọng vi-VN-HoaiMyNeural)
+python3 scenes.py --work work --list     # thời lượng từng cảnh
+python3 scenes.py --work work --still dance_c:40   # xuất một khung hình để kiểm tra
 ```
-- `content.py`: nội dung từng slide và lời thoại. Muốn sửa bài giảng thì sửa file này.
-- `figs.py`: các hình vẽ (sơ đồ Galois, nghiệm trên mặt phẳng phức, đồ thị).
-- `render.py`: vẽ khung hình 1920×1080.
-- `build.py`: tạo giọng đọc, nhạc nền, phụ đề và ghép video bằng ffmpeg.
+- `scenes.py`: lời thoại và hàm vẽ của từng cảnh, đồng bộ với thời điểm từng câu.
+- `../video_kit/`: bộ máy dựng chung. Gồm giọng đọc Edge TTS miễn phí, nhạc nền và chuông tự tổng hợp (không có bản quyền), vẽ khung hình song song, phụ đề và mục lục.
+- `../video_kit/update_player.py`: cập nhật mục lục và phụ đề của `player/` sau mỗi lần dựng.
 
-## Trình phát trên web
-`player/index.html` là trang phát video có nút tua ±10 giây, chọn tốc độ, chạm giữ để xem 2×, phụ đề và mục lục chương. Trang cần file `galois.mp4` (bản 720p nén nhỏ) đặt cùng thư mục, tạo bằng lệnh:
-
+Bản 720p cho `player/` được tạo bằng lệnh:
 ```bash
-ffmpeg -i Ly_thuyet_Galois.mp4 -vf "scale=1280:720,fps=10" -c:v libx264 -tune stillimage -crf 27 -g 200 -c:a aac -b:a 44k -ac 1 -movflags +faststart player/galois.mp4
+ffmpeg -i Ly_thuyet_Galois.mp4 -vf scale=1280:720 -c:v libx264 -preset slow -crf 28 -tune animation -c:a aac -b:a 48k -ac 1 -sn -movflags +faststart player/galois.mp4
 ```

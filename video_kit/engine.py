@@ -289,7 +289,7 @@ def build(scenes, work, out_mp4, voice="vi-VN-HoaiMyNeural", rate=RATE, bg="#0e1
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", wav, "-i", srt,
                     "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                    "-c:s", "mov_text", "-metadata:s:s:0", "language=vie", "-shortest",
+                    "-c:s", "mov_text", "-metadata:s:s:0", "language=vie", "-t", f"{total:.3f}",
                     "-movflags", "+faststart", out_mp4], check=True)
     print("Đã xuất:", out_mp4, flush=True)
     return tl
