@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xếp domino 2x1 quanh viên 1x1</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; background:#fafafa; color:#222; }
+  .ctl { margin-bottom: 12px; }
+  input { width: 70px; font-size: 16px; padding: 4px; }
+  button { font-size: 16px; padding: 4px 12px; }
+  #info { margin: 8px 0; line-height: 1.6; }
+  svg { background:#fff; border:1px solid #ddd; max-width: 100%; height: auto; }
+  .legend span { display:inline-block; width:14px; height:14px; vertical-align:middle; margin:0 4px 0 12px; border:1px solid #555; }
+</style>
+</head>
+<body>
+<div class="ctl">
+  n = <input id="n" type="number" min="1" value="7">
+  <button onclick="draw()">Vẽ</button>
+  <label><input type="checkbox" id="grid" checked onchange="draw()"> lưới đơn vị</label>
+</div>
+<div id="info"></div>
+<div class="legend">
+  <span style="background:#222"></span>1x1
+  <span style="background:#f4a261"></span>n viên ngang (bên phải)
+  <span style="background:#2a9d8f"></span>n viên dọc (phía trên)
+  <span style="background:#cfe3f7"></span>viên đệm
+</div>
+<svg id="svg"></svg>
+
+<script>
+function draw() {
+  const n = Math.max(1, parseInt(document.getElementById('n').value) || 1);
+  const a = Math.ceil(n / 2);      // số viên xếp ngang
+  const b = Math.floor(n / 2);     // số viên xếp dọc
+  const W = 1 + 2 * a, H = 1 + 2 * b;
+  const fill = (W * H - 1 - 2 * n) / 2;
+
+  const S = Math.max(28, Math.min(70, Math.floor(700 / Math.max(W, H)))); // px / đơn vị
+  const pad = 40;
+  const svg = document.getElementById('svg');
+  svg.setAttribute('width', W * S + 2 * pad);
+  svg.setAttribute('height', H * S + 2 * pad);
+  svg.setAttribute('viewBox', `0 0 ${W * S + 2 * pad} ${H * S + 2 * pad}`);
+
+  // toạ độ toán học (gốc dưới-trái) -> SVG
+  const X = x => pad + x * S;
+  const Y = y => pad + (H - y) * S;
+  let out = '';
+  const rect = (x, y, w, h, color, label) => {
+    out += `<rect x="${X(x)}" y="${Y(y + h)}" width="${w * S}" height="${h * S}" fill="${color}" stroke="#333" stroke-width="1.5"/>`;
+    if (label !== undefined && S >= 30)
+      out += `<text x="${X(x + w / 2)}" y="${Y(y + h / 2) + 4}" font-size="${Math.min(12, S / 3)}" text-anchor="middle" fill="#333">${label}</text>`;
+  };
+
+  // lưới
+  if (document.getElementById('grid').checked) {
+    for (let i = 0; i <= W; i++) out += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(H)}" stroke="#eee"/>`;
+    for (let j = 0; j <= H; j++) out += `<line x1="${X(0)}" y1="${Y(j)}" x2="${X(W)}" y2="${Y(j)}" stroke="#eee"/>`;
+  }
+
+  // viên 1x1 ở gốc
+  rect(0, 0, 1, 1, '#222');
+
+  // a viên ngang bên phải
+  let id = 1;
+  for (let i = 0; i < a; i++) rect(1 + 2 * i, 0, 2, 1, '#f4a261', id++);
+  // b viên dọc phía trên
+  for (let j = 0; j < b; j++) rect(0, 1 + 2 * j, 1, 2, '#2a9d8f', id++);
+
+  // viên đệm: xếp theo từng "lớp chữ L" quanh đường chéo
+  const shades = ['#cfe3f7', '#e9d5f5', '#d8f0d2', '#fbe3c8', '#f7d4d4', '#d4eef0'];
+  let f = 1;
+  for (let k = 1; k <= b; k++) {
+    const c = shades[(k - 1) % shades.length];
+    // dải phải: x ∈ [2k-1, 2k+1], y ∈ [1, 2k-1] -> viên nằm ngang
+    for (let y = 1; y < 2 * k - 1; y++) rect(2 * k - 1, y, 2, 1, c, 'd' + f++);
+    // dải trên: y ∈ [2k-1, 2k+1], x ∈ [1, 2k+1] -> viên đứng
+    for (let x = 1; x < 2 * k + 1; x++) rect(x, 2 * k - 1, 1, 2, c, 'd' + f++);
+  }
+  // phần dư bên phải hình vuông H x H (khi n lẻ): viên nằm ngang
+  for (let x = H; x < W; x += 2)
+    for (let y = 1; y < H; y++) rect(x, y, 2, 1, '#eeeeee', 'd' + f++);
+
+  // khung hình chữ nhật
+  out += `<rect x="${X(0)}" y="${Y(H)}" width="${W * S}" height="${H * S}" fill="none" stroke="#000" stroke-width="3"/>`;
+
+  // đường chéo 45° từ gốc
+  out += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(H)}" y2="${Y(H)}" stroke="#e63946" stroke-width="3"/>`;
+  const pts = [];
+  for (let k = 1; k <= b; k++) {
+    const p = 2 * k + 1, cnt = 2 * k * (k + 1);
+    pts.push(`(${p},${p}) → ${cnt}`);
+    out += `<circle cx="${X(p)}" cy="${Y(p)}" r="6" fill="#e63946" stroke="#fff" stroke-width="2"/>`;
+    out += `<text x="${X(p) + 9}" y="${Y(p) - 8}" font-size="16" font-weight="bold" fill="#e63946" stroke="#fff" stroke-width="3" paint-order="stroke">${cnt}</text>`;
+  }
+
+  // nhãn trục
+  out += `<text x="${X(W / 2)}" y="${Y(0) + 26}" text-anchor="middle" font-size="14">dài ${W}</text>`;
+  out += `<text x="${X(0) - 12}" y="${Y(H / 2)}" text-anchor="middle" font-size="14" transform="rotate(-90 ${X(0) - 12} ${Y(H / 2)})">cao ${H}</text>`;
+
+  svg.innerHTML = out;
+
+  document.getElementById('info').innerHTML =
+    `n = ${n}: ${n}/2 = ${b} dư ${n % 2} → <b>${a}</b> viên ngang bên phải, <b>${b}</b> viên dọc phía trên.<br>` +
+    `Hình chữ nhật <b>${W} × ${H}</b> (diện tích ${W * H}) → đệm thêm <b>${fill}</b> viên 2x1.<br>` +
+    `Đường chéo 45° qua các điểm (số viên 2x1 trong hình vuông tính từ gốc): ${pts.join(', ') || '—'}`;
+}
+draw();
+</script>
+</body>
+</html>
