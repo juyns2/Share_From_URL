@@ -95,33 +95,31 @@ function draw() {
     out += `<text x="${X(p) + 9}" y="${Y(p) - 8}" font-size="16" font-weight="bold" fill="#e63946" stroke="#fff" stroke-width="3" paint-order="stroke">${cnt}</text>`;
   }
 
-  // Bước 2: tìm 2 chấm có giá trị n (dùng các chấm 4, 12, 24)
-  const val = (x, y) => (x * y - 1) / 2;   // số viên 2x1 trong hình chữ nhật [0,x]×[0,y]
+  // Bước 2: tìm 2 chấm có giá trị ĐÚNG BẰNG n cho mọi n.
+  // Giá trị tại (x,y) = (x·y − 1)/2 → bằng n khi x·y = 2n+1. Phân tích 2n+1 = a×b (lẻ).
+  const val = (x, y) => (x * y - 1) / 2;
   let step2 = '';
-  if (b >= 3) {
-    const pA = 3, pB = 5, pC = 7;           // chấm 4, 12, 24
-    const dash = (x1, y1, x2, y2, col) =>
-      out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="2.5" stroke-dasharray="8 5"/>`;
-    // đường vuông góc với đường chéo qua chấm 12: x + y = 10
-    dash(pA, pC, pC, pA, '#1d3557');
-    // đường ngang/dọc qua chấm 4 và chấm 24
-    dash(pA, pA, pA, pC, '#6c757d'); dash(pA, pA, pC, pA, '#6c757d');
-    dash(pC, pC, pA, pC, '#6c757d'); dash(pC, pC, pC, pA, '#6c757d');
-    // đường vuông góc với đường chéo qua trung điểm của 4 và 12: x + y = 8
-    dash(pA, pB, pB, pA, '#9b2226');
-    const dot = (x, y, col, txt, dx, dy) => {
-      out += `<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
-      out += `<text x="${X(x) + dx}" y="${Y(y) + dy}" font-size="17" font-weight="bold" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke">${txt}</text>`;
-    };
-    dot(pA, pC, '#1d3557', val(pA, pC), -26, -8);   // (3,7) = 10
-    dot(pC, pA, '#1d3557', val(pC, pA), 9, 20);     // (7,3) = 10
-    dot(pA, pB, '#9b2226', val(pA, pB), -22, -8);   // (3,5) = 7
-    dot(pB, pA, '#9b2226', val(pB, pA), 9, 20);     // (5,3) = 7
-    step2 = `<br><b>Bước 2:</b> Đường vuông góc qua chấm 12 (x + y = 10) cắt các đường ngang/dọc của chấm 4 và 24 tại ` +
-      `(3,7) và (7,3), giá trị = (3·7 − 1)/2 = <b>10</b> = 12 − 2.<br>` +
-      `Trung điểm giữa chấm 4 và chấm 10: (3,5) và (5,3), giá trị = (3·5 − 1)/2 = <b style="color:#9b2226">${val(pA, pB)}</b>. ` +
-      `Hai chấm này đối xứng qua đường chéo, nằm trên đường vuông góc qua (4,4), là trung điểm của chấm 4 và chấm 12.`;
-  }
+  const m = 2 * n + 1;
+  let pa = 0, pb = 0;
+  for (let d = 3; d * d <= m; d += 2) if (m % d === 0) { pa = d; pb = m / d; break; }
+  if (!pa) { pa = 1; pb = m; }                 // 2n+1 nguyên tố → chấm nằm sát mép
+  const dash = (x1, y1, x2, y2, col) =>
+    out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="2.5" stroke-dasharray="8 5"/>`;
+  // đường dựng: dọc qua chấm chéo (a,a) và ngang qua chấm chéo (b,b) → giao tại (a,b); và đối xứng (b,a)
+  dash(pa, pa, pa, pb, '#6c757d'); dash(pb, pb, pa, pb, '#6c757d');
+  dash(pa, pa, pb, pa, '#6c757d'); dash(pb, pb, pb, pa, '#6c757d');
+  // trục đối xứng (vuông góc với đường chéo): x + y = a + b
+  dash(pa, pb, pb, pa, '#1d3557');
+  const dot = (x, y, col, txt, dx, dy) => {
+    out += `<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    out += `<text x="${X(x) + dx}" y="${Y(y) + dy}" font-size="17" font-weight="bold" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke">${txt}</text>`;
+  };
+  dot(pa, pb, '#9b2226', val(pa, pb), -16, -10);
+  dot(pb, pa, '#9b2226', val(pb, pa), 10, 20);
+  step2 = `<br><b>Bước 2 — tìm 2 chấm = n:</b> giá trị tại (x,y) = (x·y − 1)/2, nên bằng n khi x·y = 2n+1 = <b>${m}</b>. ` +
+    (pa > 1
+      ? `Phân tích ${m} = <b>${pa} × ${pb}</b> → hai chấm <b>(${pa}, ${pb})</b> và <b>(${pb}, ${pa})</b>, mỗi chấm = (${pa}·${pb} − 1)/2 = <b style="color:#9b2226">${val(pa, pb)}</b>. Chúng đối xứng qua đường chéo, nằm trên đường vuông góc x + y = ${pa + pb}.`
+      : `${m} là số nguyên tố, chỉ có ${m} = 1 × ${m} → hai chấm (1, ${m}) và (${m}, 1) nằm sát mép.`);
 
   // nhãn trục
   out += `<text x="${X(W / 2)}" y="${Y(0) + 26}" text-anchor="middle" font-size="14">dài ${W}</text>`;
