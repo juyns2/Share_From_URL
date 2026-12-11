@@ -130,13 +130,23 @@ function draw() {
     // "góc" dựng: dọc qua chấm chéo (a,a), ngang qua chấm chéo (b,b) → giao tại (a,b)
     line(a, a, a, b, '#6c757d', 2, '6 5'); line(b, b, a, b, '#6c757d', 2, '6 5');
     line(a, a, b, a, '#6c757d', 2, '6 5'); line(b, b, b, a, '#6c757d', 2, '6 5');
+    // hình chữ nhật con chứa đúng n viên 2x1 (diện tích a·b = 2n+1), và ảnh đối xứng
+    out += `<rect x="${X(0)}" y="${Y(b)}" width="${a * S}" height="${b * S}" fill="#9b2226" opacity="0.10"/>`;
+    out += `<rect x="${X(0)}" y="${Y(a)}" width="${b * S}" height="${a * S}" fill="#9b2226" opacity="0.10"/>`;
+    // đường cong x·y = 2n+1 (quỹ tích "count = n")
+    let hp = '';
+    for (let xi = Math.max(1, M / H); xi <= Math.min(W, M); xi += 0.2) {
+      const yi = M / xi; if (yi <= H && yi >= 0) hp += `${X(xi)},${Y(yi)} `;
+    }
+    out += `<polyline points="${hp}" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="2 3"/>`;
     dot(a, b, '#9b2226', val(a, b), -16, -10);
     dot(b, a, '#9b2226', val(b, a), 10, 20);
     const bOut = (b > H || b > W);
     step2 = `<br><b>Bước 2 — trượt đường vuông góc (Fermat hình học):</b> cần s² − t² = 2n+1 = <b>${M}</b>. ` +
       `Bắt đầu s = ⌈√${M}⌉ = <b>${s0}</b>, trượt ra tới <b>s = ${s}</b> thì ${s}² − ${M} = ${s * s - M} = <b>${t}²</b>. ` +
       `→ hai chấm <b>(${a}, ${b})</b> và <b>(${b}, ${a})</b>, giá trị = <b style="color:#9b2226">${val(a, b)}</b> = n. ` +
-      `Số lần trượt: <b>${s - s0 + 1}</b>.` +
+      `Số lần trượt: <b>${s - s0 + 1}</b>. ` +
+      `Hình chữ nhật con tô đậm <b>${a}×${b}</b> có diện tích ${a * b} = 2n+1, chứa đúng 1 ô 1×1 + <b>${n}</b> viên 2×1; đường cong xanh là quỹ tích x·y = 2n+1.` +
       (a === 1 ? ` (2n+1 là số nguyên tố → chỉ có 1 × ${M}, hai chấm nằm sát/ngoài mép.)` : '') +
       (bOut ? ` <i>(Chấm nằm ngoài khung đã vẽ.)</i>` : '');
   } else {
