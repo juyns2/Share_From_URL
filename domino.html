@@ -95,31 +95,53 @@ function draw() {
     out += `<text x="${X(p) + 9}" y="${Y(p) - 8}" font-size="16" font-weight="bold" fill="#e63946" stroke="#fff" stroke-width="3" paint-order="stroke">${cnt}</text>`;
   }
 
-  // Bước 2: tìm 2 chấm có giá trị ĐÚNG BẰNG n cho mọi n.
-  // Giá trị tại (x,y) = (x·y − 1)/2 → bằng n khi x·y = 2n+1. Phân tích 2n+1 = a×b (lẻ).
+  // Bước 2: tìm 2 chấm giá trị n bằng cách TRƯỢT đường vuông góc từ tâm ra (Fermat hình học).
+  // (x,y) có giá trị n ⟺ x·y = 2n+1. Hai chấm đối xứng qua đường chéo: (s−t, s+t) với s²−t² = 2n+1.
   const val = (x, y) => (x * y - 1) / 2;
   let step2 = '';
-  const m = 2 * n + 1;
-  let pa = 0, pb = 0;
-  for (let d = 3; d * d <= m; d += 2) if (m % d === 0) { pa = d; pb = m / d; break; }
-  if (!pa) { pa = 1; pb = m; }                 // 2n+1 nguyên tố → chấm nằm sát mép
-  const dash = (x1, y1, x2, y2, col) =>
-    out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="2.5" stroke-dasharray="8 5"/>`;
-  // đường dựng: dọc qua chấm chéo (a,a) và ngang qua chấm chéo (b,b) → giao tại (a,b); và đối xứng (b,a)
-  dash(pa, pa, pa, pb, '#6c757d'); dash(pb, pb, pa, pb, '#6c757d');
-  dash(pa, pa, pb, pa, '#6c757d'); dash(pb, pb, pb, pa, '#6c757d');
-  // trục đối xứng (vuông góc với đường chéo): x + y = a + b
-  dash(pa, pb, pb, pa, '#1d3557');
+  const M = 2 * n + 1;
+  const s0 = Math.ceil(Math.sqrt(M));
+  let s = s0, t = -1, tries = 0;
+  const CAP = 5000000;
+  while (tries++ < CAP) {
+    const d = s * s - M, r = Math.round(Math.sqrt(d));
+    if (r * r === d) { t = r; break; }
+    s++;
+  }
+  const line = (x1, y1, x2, y2, col, w, dashArr) =>
+    out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="${w}"${dashArr ? ` stroke-dasharray="${dashArr}"` : ''}/>`;
+  // đoạn đường vuông góc x+y=2sc nằm trong khung
+  const anti = (sc, col, w, da) => {
+    const x1 = Math.max(0, 2 * sc - H), y1 = Math.min(H, 2 * sc);
+    const x2 = Math.min(W, 2 * sc), y2 = Math.max(0, 2 * sc - W);
+    line(x1, y1, x2, y2, col, w, da);
+  };
   const dot = (x, y, col, txt, dx, dy) => {
     out += `<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
     out += `<text x="${X(x) + dx}" y="${Y(y) + dy}" font-size="17" font-weight="bold" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke">${txt}</text>`;
   };
-  dot(pa, pb, '#9b2226', val(pa, pb), -16, -10);
-  dot(pb, pa, '#9b2226', val(pb, pa), 10, 20);
-  step2 = `<br><b>Bước 2 — tìm 2 chấm = n:</b> giá trị tại (x,y) = (x·y − 1)/2, nên bằng n khi x·y = 2n+1 = <b>${m}</b>. ` +
-    (pa > 1
-      ? `Phân tích ${m} = <b>${pa} × ${pb}</b> → hai chấm <b>(${pa}, ${pb})</b> và <b>(${pb}, ${pa})</b>, mỗi chấm = (${pa}·${pb} − 1)/2 = <b style="color:#9b2226">${val(pa, pb)}</b>. Chúng đối xứng qua đường chéo, nằm trên đường vuông góc x + y = ${pa + pb}.`
-      : `${m} là số nguyên tố, chỉ có ${m} = 1 × ${m} → hai chấm (1, ${m}) và (${m}, 1) nằm sát mép.`);
+  if (t >= 0) {
+    const a = s - t, b = s + t;
+    // các đường quét từ tâm ra (mờ), tối đa 12 đường gần nhất cho đỡ rối
+    const from = Math.max(s0, s - 11);
+    for (let sc = from; sc < s; sc++) anti(sc, '#9fb3c8', 1.5, '4 4');
+    anti(s, '#1d3557', 2.5, '8 5');                 // đường trúng: x+y=2s
+    out += `<circle cx="${X(s)}" cy="${Y(s)}" r="5" fill="#1d3557"/>`; // tâm (s,s) trên đường chéo
+    // "góc" dựng: dọc qua chấm chéo (a,a), ngang qua chấm chéo (b,b) → giao tại (a,b)
+    line(a, a, a, b, '#6c757d', 2, '6 5'); line(b, b, a, b, '#6c757d', 2, '6 5');
+    line(a, a, b, a, '#6c757d', 2, '6 5'); line(b, b, b, a, '#6c757d', 2, '6 5');
+    dot(a, b, '#9b2226', val(a, b), -16, -10);
+    dot(b, a, '#9b2226', val(b, a), 10, 20);
+    const bOut = (b > H || b > W);
+    step2 = `<br><b>Bước 2 — trượt đường vuông góc (Fermat hình học):</b> cần s² − t² = 2n+1 = <b>${M}</b>. ` +
+      `Bắt đầu s = ⌈√${M}⌉ = <b>${s0}</b>, trượt ra tới <b>s = ${s}</b> thì ${s}² − ${M} = ${s * s - M} = <b>${t}²</b>. ` +
+      `→ hai chấm <b>(${a}, ${b})</b> và <b>(${b}, ${a})</b>, giá trị = <b style="color:#9b2226">${val(a, b)}</b> = n. ` +
+      `Số lần trượt: <b>${s - s0 + 1}</b>.` +
+      (a === 1 ? ` (2n+1 là số nguyên tố → chỉ có 1 × ${M}, hai chấm nằm sát/ngoài mép.)` : '') +
+      (bOut ? ` <i>(Chấm nằm ngoài khung đã vẽ.)</i>` : '');
+  } else {
+    step2 = `<br><b>Bước 2:</b> cần trượt quá ${CAP.toLocaleString()} bước — hai thừa số cách nhau quá xa để quét nhanh ở đây.`;
+  }
 
   // nhãn trục
   out += `<text x="${X(W / 2)}" y="${Y(0) + 26}" text-anchor="middle" font-size="14">dài ${W}</text>`;
